@@ -14,6 +14,12 @@
 const { app, dialog } = require("electron");
 const { t } = require("../services/i18n");
 const log = require("../services/logger").logger("Crash");
+const {
+  isBrokenStdioError,
+  isStdioBroken,
+  markStdioBroken,
+} = require("../services/stdio-guard");
+const { noteGpuCrash } = require("../services/gpu-fallback");
 
 const RELOADS_PER_MINUTE = 3;
 /** @type {Map<number, number[]>} webContents id -> times of its recent reloads */
@@ -102,6 +108,7 @@ function _onHelperProcessGone(_event, details) {
     `${details.type} process gone${name}: ${details.reason}, exit code ${details.exitCode}`,
   );
   _report("child_process_gone", `${details.type} ${details.reason}`);
+  noteGpuCrash(details);
 }
 
 // The saved settings, if they were loaded before the crash.
@@ -113,8 +120,26 @@ function _currentSettings() {
   }
 }
 
+// Logging must never throw from here: an error inside the handler would come back to it.
+function _safeLog(level, ...args) {
+  try {
+    log[level](...args);
+  } catch {
+    // nothing more can be done
+  }
+}
+
 function _handleFatal(error) {
-  log.error("uncaught exception:", error);
+  // A write to a terminal that was closed (stdio-guard.js): not a crash, the app keeps
+  // running and stops writing to the terminal.
+  if (isBrokenStdioError(error)) {
+    if (!isStdioBroken()) {
+      markStdioBroken();
+      _safeLog("warn", "terminal write failed:", error?.code);
+    }
+    return;
+  }
+  _safeLog("error", "uncaught exception:", error);
   if (quitting) return; // a second error while the dialog is open: the app is quitting anyway
   quitting = true;
   _report("uncaught_exception", error);
@@ -146,7 +171,11 @@ function _handleFatal(error) {
 }
 
 function _handleNonFatal(reason) {
-  log.warn("unhandled promise rejection:", reason);
+  if (isBrokenStdioError(reason)) {
+    markStdioBroken();
+    return;
+  }
+  _safeLog("warn", "unhandled promise rejection:", reason);
   _report("unhandled_rejection", reason);
 }
 
