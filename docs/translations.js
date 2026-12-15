@@ -1,318 +1,282 @@
-const translations = {
+// Texts of the website in the three languages of the app. Keys match data-i18n in index.html.
+window.SITE_TEXT = {
     en: {
-        // Navigation
-        'nav.features': 'Features',
-        'nav.download': 'Download',
-
-        // Hero Section
-        'hero.title': 'Never Miss a Prayer',
-        'hero.subtitle': "Prayer times, the Holy Quran, athkar and more: a complete Islamic desktop app, free, in Arabic, English and French",
-        'hero.download': 'Download Now',
-        'hero.learn': 'Learn More',
-
-        // Prayer Preview
-        'prayer.fajr': 'Fajr',
-        'prayer.dhuhr': 'Dhuhr',
-        'prayer.asr': 'Asr',
-        'prayer.maghrib': 'Maghrib',
-        'prayer.isha': 'Isha',
-        'prayer.countdown': 'In 2 hours 15 minutes',
-
-        // Features Section
-        'features.title': "Everything You Need, Every Day",
-        'features.times.title': "Prayer Times",
-        'features.times.desc': "Found for your location with 23 calculation methods, Asr by the standard or Hanafi rule, a desktop widget and a monthly timetable you can export as PDF",
-        'features.adhan.title': "Adhan and Reminders",
-        'features.adhan.desc': "Four adhan voices or your own file, a separate Fajr voice, a short tone, and voice reminders before and after the adhan",
-        'features.quran.title': "Holy Quran",
-        'features.quran.desc': "Hafs, Qalun and Warsh, 17 translations, short tafsir, bookmarks, search, and listening while you read",
-        'features.audio.title': "Audio Archive",
-        'features.audio.desc': "More than 240 reciters, tadabbur and tafsir, downloads to listen offline, Muslim radio and live streams from Makkah and Madinah",
-        'features.athkar.title': "Athkar and Tasbih",
-        'features.athkar.desc': "Morning, evening, after prayer and daily-life duas with counters and checked references, a tasbih, and the 99 Names of Allah",
-        'features.ramadan.title': "Ramadan and Fasting",
-        'features.ramadan.desc': "Iftar and suhoor times, a fasting tracker, missed fasts to make up, and reminders for the Sunnah fasts",
-        'features.tracker.title': "Prayer Tracker",
-        'features.tracker.desc': "Mark each prayer on time or late and see your last 30 days. Saved only on your computer",
-        'features.hijri.title': "Hijri Calendar",
-        'features.hijri.desc': "Islamic events and the White Days, with a date correction of up to two days",
-        'features.offline.title': "Works Offline",
-        'features.offline.desc': "Prayer times, the Quran text, translations and tafsir work without internet. 11 colour themes",
-        'shots.title': "See the App",
-        'shots.index': "Prayer times",
-        'shots.quran': "Holy Quran",
-        'shots.albums': "Audio archive",
-        'shots.athkar': "Athkar",
-        'shots.prayer-tracker': "Prayer tracker",
-        'shots.ramadan': "Ramadan",
-
-        // Download Section
-        'download.title': 'Download Salaty Time',
-        'download.subtitle': 'Available for Windows, macOS, and Linux',
-        'download.windows': 'Windows',
-        'download.windows.req': 'Windows 10 or later',
-        'download.windows.btn': 'Download .exe',
-        'download.mac': 'macOS',
-        'download.mac.req': 'macOS 13 or later',
-        'download.mac.btn': 'Download .dmg',
-        'download.linux': 'Linux',
-        'download.linux.req': 'Ubuntu, Debian, Linux Mint',
-        'download.linux.btn': 'Download .deb',
-        'download.version': 'Current version:',
-        'download.releases': 'View all releases on',
-        'download.downloading': 'Downloading...',
-
-        // Footer
-        'footer.tagline': 'Salaty Time - Islamic Prayer Times Desktop App',
-        'footer.product': 'Product',
-        'footer.features': 'Features',
-        'footer.download': 'Download',
-        'footer.releases': 'Releases',
-        'footer.community': 'Community',
-        'footer.github': 'GitHub',
-        'footer.issues': 'Report Issues',
-        'footer.discussions': 'Discussions',
-        'footer.legal': 'Legal',
-        'footer.license': 'License (MIT)',
-        'footer.privacy': 'Privacy',
-        'footer.copyright': 'Salaty Time. Developed by',
-        'footer.licensed': 'Licensed under MIT.'
+        "meta.title": "Salaty Time: prayer times, Quran and athkar for your desktop",
+        "nav.skip": "Skip to content",
+        "nav.features": "Features",
+        "nav.tour": "Screenshots",
+        "nav.download": "Download",
+        "nav.faq": "FAQ",
+        "hero.eyebrow": "Free · Open source · No ads",
+        "hero.title": "Your prayers, Quran and athkar, on your desktop",
+        "hero.lead": "Prayer times with the adhan, the Holy Quran in three riwayat, athkar and an audio archive of hundreds of reciters. In Arabic, English and French, and most of it works offline.",
+        "cta.download": "Download for free",
+        "cta.downloadFor": "Download for {os}",
+        "cta.other": "Other systems",
+        "cta.note": "Windows 10/11 · macOS 13+ · Linux",
+        "cta.mobile": "A desktop app: open this page on your computer to install it.",
+        "chip.offline": "Works offline",
+        "chip.lang": "Arabic · English · French",
+        "chip.riwayat": "Hafs · Qalun · Warsh",
+        "chip.reciters": "240+ reciters",
+        "chip.privacy": "No account, no tracking",
+        "features.title": "Everything you need, every day",
+        "features.lead": "One calm app instead of five, made for the computer you already use.",
+        "f.times.t": "Prayer times and adhan",
+        "f.times.d": "Times for your location with 23 calculation methods and the Hanafi Asr. Full adhan, a short tone or a notification for each prayer, four adhan voices or your own file, and voice reminders before and after.",
+        "f.quran.t": "The Holy Quran",
+        "f.quran.d": "Hafs, Qalun and Warsh, 17 translations, short tafsir, bookmarks and search. Listen while you read.",
+        "f.audio.t": "Audio archive",
+        "f.audio.d": "More than 240 reciters, tadabbur and tafsir. Download surahs to listen without internet.",
+        "f.athkar.t": "Athkar and tasbih",
+        "f.athkar.d": "Morning, evening, after prayer and daily-life duas, with counters and references checked on sunnah.com.",
+        "f.ramadan.t": "Ramadan and fasting",
+        "f.ramadan.d": "Iftar and suhoor times, a fasting tracker, fasts to make up and reminders for the Sunnah fasts.",
+        "f.tracker.t": "Prayer tracker",
+        "f.tracker.d": "Mark each prayer on time or late and see your last 30 days. Kept only on your computer.",
+        "f.more.t": "And more",
+        "f.more.d": "Hijri calendar, the 99 Names of Allah, Muslim radio, live streams from Makkah and Madinah, a desktop widget, a monthly timetable as PDF and 11 colour themes.",
+        "tour.title": "Take a look inside",
+        "tour.lead": "Real screenshots of the app.",
+        "tab.index": "Prayer times",
+        "tab.quran": "Quran",
+        "tab.albums": "Audio",
+        "tab.athkar": "Athkar",
+        "tab.ramadan": "Ramadan",
+        "tab.tracker": "Tracker",
+        "tab.live": "Live",
+        "cap.index": "Today's prayers, the time left, and when the current prayer ends.",
+        "cap.quran": "Surah Al-Kahf with a translation under each ayah, and the reading options beside it.",
+        "cap.albums": "Hundreds of reciters with their photos, filters by riwaya and downloads.",
+        "cap.athkar": "Morning athkar with a counter, its source, and all the categories beside it.",
+        "cap.ramadan": "The Ramadan countdown, iftar and suhoor times, and the fasting tracker.",
+        "cap.prayer-tracker": "Each prayer marked on time or late, and the last 30 days.",
+        "cap.livestreams": "The official live broadcast from Makkah and Madinah.",
+        "trust.title": "Made with care",
+        "trust.offline.t": "Works without internet",
+        "trust.offline.d": "Prayer times are calculated on your computer, and the Quran text, translations and tafsir are inside the app.",
+        "trust.private.t": "Private by default",
+        "trust.private.d": "No account. Your tracker and settings stay on your computer. Anonymous statistics only if you turn them on.",
+        "trust.sources.t": "Checked sources",
+        "trust.sources.d": "Hadith references link to sunnah.com, Qalun and Warsh come from the King Fahd Complex, translations from QuranEnc.com.",
+        "trust.open.t": "Free and open source",
+        "trust.open.d": "MIT licence, no ads, and every release is built on GitHub with a checksum you can verify.",
+        "dl.title": "Download Salaty Time",
+        "dl.version": "Latest version:",
+        "dl.win.req": "Windows 10 or 11, 64-bit",
+        "dl.win.btn": "Download .exe",
+        "dl.win.help": "If Windows shows \"Windows protected your PC\", click More info, then Run anyway.",
+        "dl.mac.req": "macOS 13 or later, Apple silicon and Intel",
+        "dl.mac.btn": "Download .dmg",
+        "dl.mac.help": "Open it once, then in System Settings → Privacy & Security click Open Anyway.",
+        "dl.linux.req": "Ubuntu, Debian, Linux Mint",
+        "dl.linux.btn": "Download .deb",
+        "dl.linux.help": "AppImage and arm64 builds are on the",
+        "dl.releases": "releases page",
+        "dl.foot": "The app updates itself when a new version comes out.",
+        "faq.title": "Questions",
+        "faq.q1": "Is it really free?",
+        "faq.a1": "Yes. No price, no ads and no account. The code is open on GitHub under the MIT licence.",
+        "faq.q2": "Why does Windows or macOS warn me when I install it?",
+        "faq.a2": "The installer is not signed with a paid certificate yet, so the system does not know it. Each release on GitHub has a checksum and a build attestation you can check.",
+        "faq.q3": "Does it work without internet?",
+        "faq.a3": "Yes for the most important parts: prayer times, the adhan, the Quran text, translations, tafsir and athkar. Recitations need internet unless you download them first.",
+        "faq.q4": "How are the prayer times calculated?",
+        "faq.a4": "The app picks the usual method for your country, or you choose one of 23 methods. Asr can follow the standard or the Hanafi rule.",
+        "faq.q5": "How do I report a problem or suggest an idea?",
+        "faq.a5": "Use \"Send feedback\" in the app's Settings, or open an issue on GitHub.",
+        "final.title": "Start your day with Salaty Time",
+        "ft.releases": "Releases",
+        "ft.issues": "Report a problem",
+        "ft.discussions": "Discussions",
+        "ft.privacy": "Privacy",
+        "ft.terms": "Terms",
+        "ft.license": "MIT licence",
     },
-
     fr: {
-        // Navigation
-        'nav.features': 'Fonctionnalités',
-        'nav.download': 'Télécharger',
-
-        // Hero Section
-        'hero.title': 'Ne Manquez Plus Aucune Prière',
-        'hero.subtitle': "Heures de prière, Saint Coran, athkar et plus : une application islamique complète pour le bureau, gratuite, en arabe, anglais et français",
-        'hero.download': 'Télécharger Maintenant',
-        'hero.learn': 'En Savoir Plus',
-
-        // Prayer Preview
-        'prayer.fajr': 'Fajr',
-        'prayer.dhuhr': 'Dhuhr',
-        'prayer.asr': 'Asr',
-        'prayer.maghrib': 'Maghrib',
-        'prayer.isha': 'Isha',
-        'prayer.countdown': 'Dans 2 heures 15 minutes',
-
-        // Features Section
-        'features.title': "Tout ce qu'il vous faut, chaque jour",
-        'features.times.title': "Heures de prière",
-        'features.times.desc': "Calculées pour votre lieu avec 23 méthodes, Asr majoritaire ou hanafite, un widget de bureau et un calendrier mensuel exportable en PDF",
-        'features.adhan.title': "Adhan et rappels",
-        'features.adhan.desc': "Quatre voix d'adhan ou votre propre fichier, une voix à part pour Fajr, une tonalité courte, et des rappels vocaux avant et après l'adhan",
-        'features.quran.title': "Saint Coran",
-        'features.quran.desc': "Hafs, Qalun et Warsh, 17 traductions, tafsir court, signets, recherche, et écoute pendant la lecture",
-        'features.audio.title': "Archive audio",
-        'features.audio.desc': "Plus de 240 récitateurs, tadabbur et tafsir, téléchargements pour écouter hors ligne, radio islamique et directs de La Mecque et Médine",
-        'features.athkar.title': "Athkar et Tasbih",
-        'features.athkar.desc': "Matin, soir, après la prière et invocations du quotidien avec compteurs et références vérifiées, un tasbih, et les 99 noms d'Allah",
-        'features.ramadan.title': "Ramadan et jeûne",
-        'features.ramadan.desc': "Heures de l'iftar et du suhoor, suivi du jeûne, jours à rattraper, et rappels pour les jeûnes de la Sunna",
-        'features.tracker.title': "Suivi des prières",
-        'features.tracker.desc': "Marquez chaque prière à l'heure ou en retard et voyez vos 30 derniers jours. Enregistré uniquement sur votre ordinateur",
-        'features.hijri.title': "Calendrier hégirien",
-        'features.hijri.desc': "Événements islamiques et Jours blancs, avec une correction de la date jusqu'à deux jours",
-        'features.offline.title': "Fonctionne hors ligne",
-        'features.offline.desc': "Heures de prière, texte du Coran, traductions et tafsir fonctionnent sans internet. 11 thèmes de couleurs",
-        'shots.title': "Découvrez l'application",
-        'shots.index': "Heures de prière",
-        'shots.quran': "Saint Coran",
-        'shots.albums': "Archive audio",
-        'shots.athkar': "Athkar",
-        'shots.prayer-tracker': "Suivi des prières",
-        'shots.ramadan': "Ramadan",
-
-        // Download Section
-        'download.title': 'Télécharger Salaty Time',
-        'download.subtitle': 'Disponible pour Windows, macOS et Linux',
-        'download.windows': 'Windows',
-        'download.windows.req': 'Windows 10 ou ultérieur',
-        'download.windows.btn': 'Télécharger .exe',
-        'download.mac': 'macOS',
-        'download.mac.req': 'macOS 13 ou ultérieur',
-        'download.mac.btn': 'Télécharger .dmg',
-        'download.linux': 'Linux',
-        'download.linux.req': 'Ubuntu, Debian, Linux Mint',
-        'download.linux.btn': 'Télécharger .deb',
-        'download.version': 'Version actuelle :',
-        'download.releases': 'Voir toutes les versions sur',
-        'download.downloading': 'Téléchargement...',
-
-        // Footer
-        'footer.tagline': 'Salaty Time - Application de Bureau pour les Horaires de Prière Islamiques',
-        'footer.product': 'Produit',
-        'footer.features': 'Fonctionnalités',
-        'footer.download': 'Télécharger',
-        'footer.releases': 'Versions',
-        'footer.community': 'Communauté',
-        'footer.github': 'GitHub',
-        'footer.issues': 'Signaler des Problèmes',
-        'footer.discussions': 'Discussions',
-        'footer.legal': 'Légal',
-        'footer.license': 'Licence (MIT)',
-        'footer.privacy': 'Confidentialité',
-        'footer.copyright': 'Salaty Time. Développé par',
-        'footer.licensed': 'Sous licence MIT.'
+        "meta.title": "Salaty Time : heures de prière, Coran et athkar sur votre ordinateur",
+        "nav.skip": "Aller au contenu",
+        "nav.features": "Fonctionnalités",
+        "nav.tour": "Captures",
+        "nav.download": "Télécharger",
+        "nav.faq": "Questions",
+        "hero.eyebrow": "Gratuit · Open source · Sans publicité",
+        "hero.title": "Vos prières, le Coran et les athkar, sur votre ordinateur",
+        "hero.lead": "Les heures de prière avec l'adhan, le Saint Coran en trois riwayat, les athkar et une archive audio de centaines de récitateurs. En arabe, anglais et français, et presque tout fonctionne hors ligne.",
+        "cta.download": "Télécharger gratuitement",
+        "cta.downloadFor": "Télécharger pour {os}",
+        "cta.other": "Autres systèmes",
+        "cta.note": "Windows 10/11 · macOS 13+ · Linux",
+        "cta.mobile": "Une application de bureau : ouvrez cette page sur votre ordinateur pour l'installer.",
+        "chip.offline": "Fonctionne hors ligne",
+        "chip.lang": "Arabe · Anglais · Français",
+        "chip.riwayat": "Hafs · Qalun · Warsh",
+        "chip.reciters": "Plus de 240 récitateurs",
+        "chip.privacy": "Sans compte, sans pistage",
+        "features.title": "Tout ce qu'il vous faut, chaque jour",
+        "features.lead": "Une seule application calme au lieu de cinq, faite pour l'ordinateur que vous utilisez déjà.",
+        "f.times.t": "Heures de prière et adhan",
+        "f.times.d": "Les horaires de votre lieu avec 23 méthodes de calcul et l'Asr hanafite. Adhan complet, tonalité courte ou notification pour chaque prière, quatre voix d'adhan ou votre propre fichier, et des rappels vocaux avant et après.",
+        "f.quran.t": "Le Saint Coran",
+        "f.quran.d": "Hafs, Qalun et Warsh, 17 traductions, tafsir court, signets et recherche. Écoutez pendant la lecture.",
+        "f.audio.t": "Archive audio",
+        "f.audio.d": "Plus de 240 récitateurs, tadabbur et tafsir. Téléchargez des sourates pour écouter sans internet.",
+        "f.athkar.t": "Athkar et tasbih",
+        "f.athkar.d": "Matin, soir, après la prière et invocations du quotidien, avec compteurs et références vérifiées sur sunnah.com.",
+        "f.ramadan.t": "Ramadan et jeûne",
+        "f.ramadan.d": "Heures de l'iftar et du suhoor, suivi du jeûne, jours à rattraper et rappels pour les jeûnes de la Sunna.",
+        "f.tracker.t": "Suivi des prières",
+        "f.tracker.d": "Marquez chaque prière à l'heure ou en retard et voyez vos 30 derniers jours. Gardé uniquement sur votre ordinateur.",
+        "f.more.t": "Et plus encore",
+        "f.more.d": "Calendrier hégirien, les 99 noms d'Allah, radio islamique, directs de La Mecque et Médine, un widget de bureau, le calendrier mensuel en PDF et 11 thèmes de couleurs.",
+        "tour.title": "Découvrez l'intérieur",
+        "tour.lead": "De vraies captures de l'application.",
+        "tab.index": "Heures de prière",
+        "tab.quran": "Coran",
+        "tab.albums": "Audio",
+        "tab.athkar": "Athkar",
+        "tab.ramadan": "Ramadan",
+        "tab.tracker": "Suivi",
+        "tab.live": "Direct",
+        "cap.index": "Les prières du jour, le temps restant et l'heure de fin de la prière actuelle.",
+        "cap.quran": "La sourate Al-Kahf avec une traduction sous chaque verset, et les options de lecture à côté.",
+        "cap.albums": "Des centaines de récitateurs avec leur photo, des filtres par riwaya et des téléchargements.",
+        "cap.athkar": "Les athkar du matin avec un compteur, leur source et toutes les catégories à côté.",
+        "cap.ramadan": "Le compte à rebours du Ramadan, les heures de l'iftar et du suhoor, et le suivi du jeûne.",
+        "cap.prayer-tracker": "Chaque prière marquée à l'heure ou en retard, et les 30 derniers jours.",
+        "cap.livestreams": "Le direct officiel de La Mecque et de Médine.",
+        "trust.title": "Fait avec soin",
+        "trust.offline.t": "Fonctionne sans internet",
+        "trust.offline.d": "Les heures de prière sont calculées sur votre ordinateur, et le texte du Coran, les traductions et le tafsir sont dans l'application.",
+        "trust.private.t": "Privé par défaut",
+        "trust.private.d": "Sans compte. Votre suivi et vos réglages restent sur votre ordinateur. Statistiques anonymes seulement si vous les activez.",
+        "trust.sources.t": "Sources vérifiées",
+        "trust.sources.d": "Les références des hadiths renvoient à sunnah.com, Qalun et Warsh viennent du Complexe du Roi Fahd, les traductions de QuranEnc.com.",
+        "trust.open.t": "Gratuit et open source",
+        "trust.open.d": "Licence MIT, sans publicité, et chaque version est construite sur GitHub avec une somme de contrôle vérifiable.",
+        "dl.title": "Télécharger Salaty Time",
+        "dl.version": "Dernière version :",
+        "dl.win.req": "Windows 10 ou 11, 64 bits",
+        "dl.win.btn": "Télécharger le .exe",
+        "dl.win.help": "Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur Informations complémentaires, puis Exécuter quand même.",
+        "dl.mac.req": "macOS 13 ou plus récent, Apple silicon et Intel",
+        "dl.mac.btn": "Télécharger le .dmg",
+        "dl.mac.help": "Ouvrez-la une fois, puis dans Réglages Système → Confidentialité et sécurité cliquez sur Ouvrir quand même.",
+        "dl.linux.req": "Ubuntu, Debian, Linux Mint",
+        "dl.linux.btn": "Télécharger le .deb",
+        "dl.linux.help": "Les versions AppImage et arm64 sont sur la",
+        "dl.releases": "page des versions",
+        "dl.foot": "L'application se met à jour toute seule quand une nouvelle version sort.",
+        "faq.title": "Questions",
+        "faq.q1": "Est-ce vraiment gratuit ?",
+        "faq.a1": "Oui. Sans prix, sans publicité et sans compte. Le code est ouvert sur GitHub sous licence MIT.",
+        "faq.q2": "Pourquoi Windows ou macOS m'avertit-il à l'installation ?",
+        "faq.a2": "L'installateur n'est pas encore signé avec un certificat payant, donc le système ne le connaît pas. Chaque version sur GitHub a une somme de contrôle et une attestation de build vérifiables.",
+        "faq.q3": "Fonctionne-t-elle sans internet ?",
+        "faq.a3": "Oui pour l'essentiel : heures de prière, adhan, texte du Coran, traductions, tafsir et athkar. Les récitations demandent internet, sauf si vous les téléchargez avant.",
+        "faq.q4": "Comment les heures de prière sont-elles calculées ?",
+        "faq.a4": "L'application choisit la méthode habituelle de votre pays, ou vous choisissez parmi 23 méthodes. L'Asr peut suivre l'avis majoritaire ou hanafite.",
+        "faq.q5": "Comment signaler un problème ou proposer une idée ?",
+        "faq.a5": "Utilisez « Envoyer un avis » dans les Paramètres de l'application, ou ouvrez une issue sur GitHub.",
+        "final.title": "Commencez votre journée avec Salaty Time",
+        "ft.releases": "Versions",
+        "ft.issues": "Signaler un problème",
+        "ft.discussions": "Discussions",
+        "ft.privacy": "Confidentialité",
+        "ft.terms": "Conditions",
+        "ft.license": "Licence MIT",
     },
-
     ar: {
-        // Navigation
-        'nav.features': 'المميزات',
-        'nav.download': 'تحميل',
-
-        // Hero Section
-        'hero.title': 'لن تفوتك صلاة بعد الآن',
-        'hero.subtitle': "مواقيت الصلاة والقرآن الكريم والأذكار وغيرها: تطبيق إسلامي متكامل لسطح المكتب، مجاني، بالعربية والإنجليزية والفرنسية",
-        'hero.download': 'حمّل الآن',
-        'hero.learn': 'اعرف المزيد',
-
-        // Prayer Preview
-        'prayer.fajr': 'الفجر',
-        'prayer.dhuhr': 'الظهر',
-        'prayer.asr': 'العصر',
-        'prayer.maghrib': 'المغرب',
-        'prayer.isha': 'العشاء',
-        'prayer.countdown': 'بعد ساعتين و 15 دقيقة',
-
-        // Features Section
-        'features.title': "كل ما تحتاجه في يومك",
-        'features.times.title': "مواقيت الصلاة",
-        'features.times.desc': "تُحسب لموقعك بـ23 طريقة، والعصر على رأي الجمهور أو الحنفي، مع نافذة على سطح المكتب وجدول شهري يمكن تصديره PDF",
-        'features.adhan.title': "الأذان والتذكيرات",
-        'features.adhan.desc': "أربعة أصوات للأذان أو ملف من عندك، وصوت خاص للفجر، ونغمة قصيرة، وتذكيرات صوتية قبل الأذان وبعده",
-        'features.quran.title': "القرآن الكريم",
-        'features.quran.desc': "حفص وقالون وورش، و17 ترجمة، وتفسير مختصر، وعلامات، وبحث، واستماع أثناء القراءة",
-        'features.audio.title': "أرشيف الصوتيات",
-        'features.audio.desc': "أكثر من 240 قارئًا، والتدبر والتفاسير، والتنزيل للاستماع دون إنترنت، وإذاعات إسلامية وبث مباشر من مكة والمدينة",
-        'features.athkar.title': "الأذكار والتسبيح",
-        'features.athkar.desc': "أذكار الصباح والمساء وبعد الصلاة وأدعية اليوم والليلة مع عدّاد ومصادر مُراجَعة، والتسبيح، وأسماء الله الحسنى",
-        'features.ramadan.title': "رمضان والصيام",
-        'features.ramadan.desc': "وقت الإفطار والسحور، ومتابعة الصيام، وأيام القضاء، وتذكيرات بصيام السنة",
-        'features.tracker.title': "متابعة الصلاة",
-        'features.tracker.desc': "سجّل كل صلاة في وقتها أو متأخرة وشاهد آخر 30 يومًا. تُحفظ على حاسوبك فقط",
-        'features.hijri.title': "التقويم الهجري",
-        'features.hijri.desc': "المناسبات الإسلامية والأيام البيض، مع تصحيح التاريخ حتى يومين",
-        'features.offline.title': "يعمل دون إنترنت",
-        'features.offline.desc': "المواقيت ونص القرآن والترجمات والتفسير تعمل دون إنترنت. إحدى عشرة سمة ألوان",
-        'shots.title': "شاهد التطبيق",
-        'shots.index': "مواقيت الصلاة",
-        'shots.quran': "القرآن الكريم",
-        'shots.albums': "أرشيف الصوتيات",
-        'shots.athkar': "الأذكار",
-        'shots.prayer-tracker': "متابعة الصلاة",
-        'shots.ramadan': "رمضان",
-
-        // Download Section
-        'download.title': 'تحميل Salaty Time',
-        'download.subtitle': 'متاح لـ Windows و macOS و Linux',
-        'download.windows': 'Windows',
-        'download.windows.req': 'Windows 10 أو أحدث',
-        'download.windows.btn': 'تحميل .exe',
-        'download.mac': 'macOS',
-        'download.mac.req': 'macOS 13 أو أحدث',
-        'download.mac.btn': 'تحميل .dmg',
-        'download.linux': 'Linux',
-        'download.linux.req': 'Ubuntu، Debian، Linux Mint',
-        'download.linux.btn': 'تحميل .deb',
-        'download.version': 'الإصدار الحالي:',
-        'download.releases': 'عرض جميع الإصدارات على',
-        'download.downloading': 'جاري التحميل...',
-
-        // Footer
-        'footer.tagline': 'Salaty Time - تطبيق سطح المكتب لمواقيت الصلاة الإسلامية',
-        'footer.product': 'المنتج',
-        'footer.features': 'المميزات',
-        'footer.download': 'تحميل',
-        'footer.releases': 'الإصدارات',
-        'footer.community': 'المجتمع',
-        'footer.github': 'GitHub',
-        'footer.issues': 'الإبلاغ عن المشاكل',
-        'footer.discussions': 'المناقشات',
-        'footer.legal': 'قانوني',
-        'footer.license': 'الترخيص (MIT)',
-        'footer.privacy': 'الخصوصية',
-        'footer.copyright': 'Salaty Time. تم التطوير بواسطة',
-        'footer.licensed': 'مرخص بموجب MIT.'
-    }
+        "meta.title": "Salaty Time: مواقيت الصلاة والقرآن والأذكار على حاسوبك",
+        "nav.skip": "انتقل إلى المحتوى",
+        "nav.features": "المميزات",
+        "nav.tour": "لقطات",
+        "nav.download": "تحميل",
+        "nav.faq": "أسئلة",
+        "hero.eyebrow": "مجاني · مفتوح المصدر · بلا إعلانات",
+        "hero.title": "صلاتك وقرآنك وأذكارك على حاسوبك",
+        "hero.lead": "مواقيت الصلاة مع الأذان، والقرآن الكريم بثلاث روايات، والأذكار، وأرشيف صوتي لمئات القرّاء. بالعربية والإنجليزية والفرنسية، ومعظمه يعمل دون إنترنت.",
+        "cta.download": "حمّل مجانًا",
+        "cta.downloadFor": "حمّل لنظام {os}",
+        "cta.other": "أنظمة أخرى",
+        "cta.note": "ويندوز 10/11 · ماك 13+ · لينكس",
+        "cta.mobile": "تطبيق لسطح المكتب: افتح هذه الصفحة على حاسوبك لتثبيته.",
+        "chip.offline": "يعمل دون إنترنت",
+        "chip.lang": "العربية · الإنجليزية · الفرنسية",
+        "chip.riwayat": "حفص · قالون · ورش",
+        "chip.reciters": "أكثر من 240 قارئًا",
+        "chip.privacy": "بلا حساب ولا تتبّع",
+        "features.title": "كل ما تحتاجه في يومك",
+        "features.lead": "تطبيق واحد هادئ بدل خمسة، مصنوع للحاسوب الذي تستعمله.",
+        "f.times.t": "مواقيت الصلاة والأذان",
+        "f.times.d": "مواقيت موقعك بـ23 طريقة حساب والعصر على المذهب الحنفي. أذان كامل أو نغمة قصيرة أو تنبيه لكل صلاة، وأربعة أصوات للأذان أو ملف من عندك، وتذكيرات صوتية قبل الأذان وبعده.",
+        "f.quran.t": "القرآن الكريم",
+        "f.quran.d": "حفص وقالون وورش، و17 ترجمة، وتفسير مختصر، وعلامات، وبحث. استمع وأنت تقرأ.",
+        "f.audio.t": "أرشيف الصوتيات",
+        "f.audio.d": "أكثر من 240 قارئًا، والتدبر والتفاسير. نزّل السور لتستمع دون إنترنت.",
+        "f.athkar.t": "الأذكار والتسبيح",
+        "f.athkar.d": "أذكار الصباح والمساء وبعد الصلاة وأدعية اليوم والليلة، مع عدّاد ومصادر مُراجَعة على sunnah.com.",
+        "f.ramadan.t": "رمضان والصيام",
+        "f.ramadan.d": "وقت الإفطار والسحور، ومتابعة الصيام، وأيام القضاء، وتذكيرات بصيام السنة.",
+        "f.tracker.t": "متابعة الصلاة",
+        "f.tracker.d": "سجّل كل صلاة في وقتها أو متأخرة، وشاهد آخر 30 يومًا. تُحفظ على حاسوبك فقط.",
+        "f.more.t": "والمزيد",
+        "f.more.d": "التقويم الهجري، وأسماء الله الحسنى، وإذاعات إسلامية، وبث مباشر من مكة والمدينة، ونافذة على سطح المكتب، وجدول شهري بصيغة PDF، وإحدى عشرة سمة ألوان.",
+        "tour.title": "ألقِ نظرة من الداخل",
+        "tour.lead": "لقطات حقيقية من التطبيق.",
+        "tab.index": "مواقيت الصلاة",
+        "tab.quran": "القرآن",
+        "tab.albums": "الصوتيات",
+        "tab.athkar": "الأذكار",
+        "tab.ramadan": "رمضان",
+        "tab.tracker": "المتابعة",
+        "tab.live": "بث مباشر",
+        "cap.index": "صلوات اليوم، والوقت المتبقي، ومتى ينتهي وقت الصلاة الحالية.",
+        "cap.quran": "سورة الكهف بخط المصحف، وخيارات القراءة بجانبها.",
+        "cap.albums": "مئات القرّاء مع صورهم، وتصفية حسب الرواية، والتنزيل.",
+        "cap.athkar": "أذكار الصباح مع العدّاد والمصدر، وكل الأقسام بجانبها.",
+        "cap.ramadan": "العدّ التنازلي لرمضان، ووقت الإفطار والسحور، ومتابعة الصيام.",
+        "cap.prayer-tracker": "كل صلاة مسجّلة في وقتها أو متأخرة، وآخر 30 يومًا.",
+        "cap.livestreams": "البث الرسمي المباشر من مكة والمدينة.",
+        "trust.title": "صُنع بعناية",
+        "trust.offline.t": "يعمل دون إنترنت",
+        "trust.offline.d": "تُحسب المواقيت على حاسوبك، ونص القرآن والترجمات والتفسير داخل التطبيق.",
+        "trust.private.t": "خصوصيتك أولًا",
+        "trust.private.d": "بلا حساب. متابعتك وإعداداتك تبقى على حاسوبك. إحصاءات مجهولة فقط إذا فعّلتها.",
+        "trust.sources.t": "مصادر موثّقة",
+        "trust.sources.d": "مراجع الأحاديث مرتبطة بموقع sunnah.com، ونص قالون وورش من مجمع الملك فهد، والترجمات من QuranEnc.com.",
+        "trust.open.t": "مجاني ومفتوح المصدر",
+        "trust.open.d": "رخصة MIT، بلا إعلانات، وكل إصدار يُبنى على GitHub مع بصمة يمكنك التحقق منها.",
+        "dl.title": "حمّل Salaty Time",
+        "dl.version": "آخر إصدار:",
+        "dl.win.req": "ويندوز 10 أو 11، 64 بت",
+        "dl.win.btn": "تحميل ‎.exe",
+        "dl.win.help": "إذا ظهرت رسالة «Windows protected your PC» فاضغط More info ثم Run anyway.",
+        "dl.mac.req": "ماك 13 أو أحدث، معالجات Apple وIntel",
+        "dl.mac.btn": "تحميل ‎.dmg",
+        "dl.mac.help": "افتحه مرة، ثم من إعدادات النظام ← الخصوصية والأمان اضغط «فتح على أي حال».",
+        "dl.linux.req": "أوبونتو، دبيان، لينكس منت",
+        "dl.linux.btn": "تحميل ‎.deb",
+        "dl.linux.help": "نسخ AppImage وarm64 موجودة في",
+        "dl.releases": "صفحة الإصدارات",
+        "dl.foot": "يحدّث التطبيق نفسه عند صدور نسخة جديدة.",
+        "faq.title": "أسئلة شائعة",
+        "faq.q1": "هل هو مجاني فعلًا؟",
+        "faq.a1": "نعم. بلا ثمن ولا إعلانات ولا حساب. الشيفرة مفتوحة على GitHub برخصة MIT.",
+        "faq.q2": "لماذا يحذّرني ويندوز أو ماك عند التثبيت؟",
+        "faq.a2": "المثبّت غير موقّع بشهادة مدفوعة بعد، لذلك لا يعرفه النظام. لكل إصدار على GitHub بصمة وشهادة بناء يمكنك التحقق منهما.",
+        "faq.q3": "هل يعمل دون إنترنت؟",
+        "faq.a3": "نعم لأهم الأجزاء: المواقيت والأذان ونص القرآن والترجمات والتفسير والأذكار. التلاوات تحتاج إنترنت إلا إذا نزّلتها مسبقًا.",
+        "faq.q4": "كيف تُحسب مواقيت الصلاة؟",
+        "faq.a4": "يختار التطبيق الطريقة المعتادة في بلدك، أو تختار أنت من 23 طريقة. والعصر على رأي الجمهور أو المذهب الحنفي.",
+        "faq.q5": "كيف أبلّغ عن مشكلة أو أقترح فكرة؟",
+        "faq.a5": "استعمل «إرسال ملاحظة» في إعدادات التطبيق، أو افتح مشكلة على GitHub.",
+        "final.title": "ابدأ يومك مع Salaty Time",
+        "ft.releases": "الإصدارات",
+        "ft.issues": "أبلغ عن مشكلة",
+        "ft.discussions": "النقاشات",
+        "ft.privacy": "الخصوصية",
+        "ft.terms": "الشروط",
+        "ft.license": "رخصة MIT",
+    },
 };
-
-// Get user's preferred language from browser or localStorage
-function getPreferredLanguage() {
-    // Check if language is saved in localStorage
-    const savedLang = localStorage.getItem('salaty-language');
-    if (savedLang && translations[savedLang]) {
-        return savedLang;
-    }
-
-    // Check browser language
-    const browserLang = navigator.language.split('-')[0];
-    if (translations[browserLang]) {
-        return browserLang;
-    }
-
-    // Default to English
-    return 'ar';
-}
-
-// Set current language
-let currentLanguage = getPreferredLanguage();
-
-// Update page content with translations
-function updatePageLanguage(lang) {
-    if (!translations[lang]) {
-        console.error(`Language ${lang} not found`);
-        return;
-    }
-
-    currentLanguage = lang;
-    localStorage.setItem('salaty-language', lang);
-
-    // Update HTML lang attribute
-    document.documentElement.lang = lang;
-
-    // Update text direction for Arabic
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-
-    // Update all elements with data-i18n attribute
-    document.querySelectorAll('[data-i18n]').forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        if (translations[lang][key]) {
-            element.textContent = translations[lang][key];
-        }
-    });
-
-    // Screenshots in the page language
-    document.querySelectorAll('[data-shot]').forEach(img => {
-        img.src = `screenshots/${lang}/${img.dataset.shot}.webp`;
-    });
-
-    // Update all elements with data-i18n-html attribute (for HTML content)
-    document.querySelectorAll('[data-i18n-html]').forEach(element => {
-        const key = element.getAttribute('data-i18n-html');
-        if (translations[lang][key]) {
-            element.innerHTML = translations[lang][key];
-        }
-    });
-
-    // Update placeholder attributes
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
-        const key = element.getAttribute('data-i18n-placeholder');
-        if (translations[lang][key]) {
-            element.placeholder = translations[lang][key];
-        }
-    });
-
-    // Update active language button
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-    });
-}
-
-// Export for use in other scripts
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { translations, updatePageLanguage, getPreferredLanguage, currentLanguage };
-}

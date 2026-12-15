@@ -1,284 +1,265 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-          content="Salaty Time - Islamic Prayer Times Desktop App. Never miss a prayer with accurate prayer times and Adhan notifications.">
-    <meta name="keywords" content="prayer times, islamic app, adhan, salah, muslim app">
-    <title>Salaty Time - Islamic Prayer Times Desktop App</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="translations.js"></script>
-    <link rel="icon" type="image/png" href="./assets/icons/app_icon.ico">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Salaty Time: prayer times, Quran and athkar for your desktop</title>
+    <meta name="description" content="A free Islamic desktop app for Windows, macOS and Linux: prayer times with adhan, the Holy Quran in three riwayat, athkar, an audio archive and more. Arabic, English and French. Works offline.">
+    <meta name="theme-color" content="#0a1128">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="assets/icons/app_icon.png" type="image/png">
+    <link rel="canonical" href="https://yassindaboussi.github.io/Salaty/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Salaty Time">
+    <meta property="og:description" content="Prayer times, the Holy Quran, athkar and more in one free desktop app.">
+    <meta property="og:image" content="https://yassindaboussi.github.io/Salaty/screenshots/en/index.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script src="translations.js?v=2" defer></script>
+    <script src="script.js?v=2" defer></script>
 </head>
 <body>
-<!-- Navigation -->
-<nav class="navbar">
-    <div class="container">
-        <div class="nav-brand">
-            <img src="./assets/icons/app_icon.png" alt="Salaty Time Logo" class="logo">
-            <span class="brand-name">Salaty Time</span>
-        </div>
-        <div class="nav-links">
+<a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+
+<header class="nav" id="top">
+    <div class="container nav-inner">
+        <a class="brand" href="#top">
+            <img src="assets/icons/app_icon.png" alt="" width="32" height="32">
+            <span>Salaty Time</span>
+        </a>
+        <nav class="nav-links" aria-label="Main">
             <a href="#features" data-i18n="nav.features">Features</a>
+            <a href="#tour" data-i18n="nav.tour">Screenshots</a>
             <a href="#download" data-i18n="nav.download">Download</a>
-            <div class="language-switcher">
-                <button class="lang-btn" data-lang="en" title="English">EN</button>
-                <button class="lang-btn" data-lang="fr" title="Français">FR</button>
-                <button class="lang-btn" data-lang="ar" title="العربية">AR</button>
+            <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        </nav>
+        <div class="nav-tools">
+            <div class="lang" role="group" aria-label="Language">
+                <button type="button" data-lang="ar" lang="ar">ع</button>
+                <button type="button" data-lang="en" lang="en">EN</button>
+                <button type="button" data-lang="fr" lang="fr">FR</button>
             </div>
-            <a href="https://github.com/yassindaboussi/Salaty" target="_blank" class="github-link">
-                <svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                </svg>
-                GitHub
+            <a class="icon-btn" href="https://github.com/yassindaboussi/Salaty" aria-label="GitHub">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
             </a>
         </div>
     </div>
-</nav>
+</header>
 
-<!-- Hero Section -->
-<section class="hero">
-    <div class="container">
-        <div class="hero-content">
-            <h1 class="hero-title" data-i18n="hero.title">Never Miss a Prayer</h1>
-            <p class="hero-subtitle" data-i18n="hero.subtitle">Accurate Islamic prayer times and beautiful Adhan
-                notifications - all in one elegant desktop app</p>
-            <div class="hero-buttons">
-                <a href="#download" class="btn btn-primary">
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-                        <path d="M10 12.586l-4.293-4.293-1.414 1.414L10 15.414l5.707-5.707-1.414-1.414L10 12.586z"/>
-                        <path d="M3 17h14v2H3z"/>
-                    </svg>
-                    <span data-i18n="hero.download">Download Now</span>
-                </a>
-                <a href="#features" class="btn btn-secondary" data-i18n="hero.learn">Learn More</a>
-            </div>
-        </div>
-        <div class="hero-image">
-            <div class="app-preview">
-                <div class="window-controls">
-                    <span class="control red"></span>
-                    <span class="control yellow"></span>
-                    <span class="control green"></span>
+<main id="main">
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-text">
+                <p class="eyebrow" data-i18n="hero.eyebrow">Free · Open source · No ads</p>
+                <h1 data-i18n="hero.title">Your prayers, Quran and athkar, on your desktop</h1>
+                <p class="lead" data-i18n="hero.lead">Prayer times with the adhan, the Holy Quran in three riwayat, athkar and an audio archive of hundreds of reciters. In Arabic, English and French, and most of it works offline.</p>
+                <div class="cta-row">
+                    <a class="btn btn-primary btn-lg" id="primary-download" href="#download">
+                        <span class="os-icon" aria-hidden="true"></span>
+                        <span id="primary-label" data-i18n="cta.download">Download for free</span>
+                    </a>
+                    <a class="btn btn-ghost btn-lg" href="#download" data-i18n="cta.other">Other systems</a>
                 </div>
-                <img class="preview-shot" data-shot="index" src="screenshots/en/index.webp" alt="Salaty Time" width="1332" height="907">
-                            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Features Section -->
-<section id="features" class="features">
-    <div class="container">
-        <h2 class="section-title" data-i18n="features.title">Everything You Need, Every Day</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">🕌</div>
-                <h3 data-i18n="features.times.title">Prayer Times</h3>
-                <p data-i18n="features.times.desc">Found for your location with 23 calculation methods, Asr by the standard or Hanafi rule, a desktop widget and a monthly timetable you can export as PDF</p>
+                <p class="cta-note" id="cta-note" data-i18n="cta.note">Windows 10/11 · macOS 13+ · Linux</p>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">🔔</div>
-                <h3 data-i18n="features.adhan.title">Adhan and Reminders</h3>
-                <p data-i18n="features.adhan.desc">Four adhan voices or your own file, a separate Fajr voice, a short tone, and voice reminders before and after the adhan</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">📖</div>
-                <h3 data-i18n="features.quran.title">Holy Quran</h3>
-                <p data-i18n="features.quran.desc">Hafs, Qalun and Warsh, 17 translations, short tafsir, bookmarks, search, and listening while you read</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🎧</div>
-                <h3 data-i18n="features.audio.title">Audio Archive</h3>
-                <p data-i18n="features.audio.desc">More than 240 reciters, tadabbur and tafsir, downloads to listen offline, Muslim radio and live streams from Makkah and Madinah</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">📿</div>
-                <h3 data-i18n="features.athkar.title">Athkar and Tasbih</h3>
-                <p data-i18n="features.athkar.desc">Morning, evening, after prayer and daily-life duas with counters and checked references, a tasbih, and the 99 Names of Allah</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🌙</div>
-                <h3 data-i18n="features.ramadan.title">Ramadan and Fasting</h3>
-                <p data-i18n="features.ramadan.desc">Iftar and suhoor times, a fasting tracker, missed fasts to make up, and reminders for the Sunnah fasts</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">✅</div>
-                <h3 data-i18n="features.tracker.title">Prayer Tracker</h3>
-                <p data-i18n="features.tracker.desc">Mark each prayer on time or late and see your last 30 days. Saved only on your computer</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🗓️</div>
-                <h3 data-i18n="features.hijri.title">Hijri Calendar</h3>
-                <p data-i18n="features.hijri.desc">Islamic events and the White Days, with a date correction of up to two days</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">📴</div>
-                <h3 data-i18n="features.offline.title">Works Offline</h3>
-                <p data-i18n="features.offline.desc">Prayer times, the Quran text, translations and tafsir work without internet. 11 colour themes</p>
+            <div class="hero-shot">
+                <img data-shot="index" src="screenshots/en/index.webp" alt="Salaty Time home page with today's prayer times" width="1332" height="907" fetchpriority="high">
             </div>
         </div>
-    </div>
-</section>
+        <ul class="container chips" aria-label="Highlights">
+            <li data-i18n="chip.offline">Works offline</li>
+            <li data-i18n="chip.lang">Arabic · English · French</li>
+            <li data-i18n="chip.riwayat">Hafs · Qalun · Warsh</li>
+            <li data-i18n="chip.reciters">240+ reciters</li>
+            <li data-i18n="chip.privacy">No account, no tracking</li>
+        </ul>
+    </section>
 
-<!-- Screenshots Section -->
-<section id="screenshots" class="screenshots">
-    <div class="container">
-        <h2 class="section-title" data-i18n="shots.title">See the App</h2>
-        <div class="shots-grid">
-            <figure class="shot"><img data-shot="index" src="screenshots/en/index.webp" alt="Prayer times" loading="lazy" width="1332" height="907"><figcaption data-i18n="shots.index">Prayer times</figcaption></figure>
-            <figure class="shot"><img data-shot="quran" src="screenshots/en/quran.webp" alt="Holy Quran" loading="lazy" width="1332" height="907"><figcaption data-i18n="shots.quran">Holy Quran</figcaption></figure>
-            <figure class="shot"><img data-shot="albums" src="screenshots/en/albums.webp" alt="Audio archive" loading="lazy" width="1332" height="907"><figcaption data-i18n="shots.albums">Audio archive</figcaption></figure>
-            <figure class="shot"><img data-shot="athkar" src="screenshots/en/athkar.webp" alt="Athkar" loading="lazy" width="1332" height="907"><figcaption data-i18n="shots.athkar">Athkar</figcaption></figure>
-            <figure class="shot"><img data-shot="prayer-tracker" src="screenshots/en/prayer-tracker.webp" alt="Prayer tracker" loading="lazy" width="1332" height="907"><figcaption data-i18n="shots.prayer-tracker">Prayer tracker</figcaption></figure>
-            <figure class="shot"><img data-shot="ramadan" src="screenshots/en/ramadan.webp" alt="Ramadan" loading="lazy" width="1332" height="907"><figcaption data-i18n="shots.ramadan">Ramadan</figcaption></figure>
+    <!-- Features -->
+    <section class="section" id="features" aria-labelledby="features-title">
+        <div class="container">
+            <header class="section-head">
+                <h2 id="features-title" data-i18n="features.title">Everything you need, every day</h2>
+                <p data-i18n="features.lead">One calm app instead of five, made for the computer you already use.</p>
+            </header>
+            <div class="bento">
+                <article class="card card-wide">
+                    <div class="card-icon" aria-hidden="true">🕌</div>
+                    <h3 data-i18n="f.times.t">Prayer times and adhan</h3>
+                    <p data-i18n="f.times.d">Times for your location with 23 calculation methods and the Hanafi Asr. Full adhan, a short tone or a notification for each prayer, four adhan voices or your own file, and voice reminders before and after.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon" aria-hidden="true">📖</div>
+                    <h3 data-i18n="f.quran.t">The Holy Quran</h3>
+                    <p data-i18n="f.quran.d">Hafs, Qalun and Warsh, 17 translations, short tafsir, bookmarks and search. Listen while you read.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon" aria-hidden="true">🎧</div>
+                    <h3 data-i18n="f.audio.t">Audio archive</h3>
+                    <p data-i18n="f.audio.d">More than 240 reciters, tadabbur and tafsir. Download surahs to listen without internet.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon" aria-hidden="true">📿</div>
+                    <h3 data-i18n="f.athkar.t">Athkar and tasbih</h3>
+                    <p data-i18n="f.athkar.d">Morning, evening, after prayer and daily-life duas, with counters and references checked on sunnah.com.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon" aria-hidden="true">🌙</div>
+                    <h3 data-i18n="f.ramadan.t">Ramadan and fasting</h3>
+                    <p data-i18n="f.ramadan.d">Iftar and suhoor times, a fasting tracker, fasts to make up and reminders for the Sunnah fasts.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon" aria-hidden="true">✅</div>
+                    <h3 data-i18n="f.tracker.t">Prayer tracker</h3>
+                    <p data-i18n="f.tracker.d">Mark each prayer on time or late and see your last 30 days. Kept only on your computer.</p>
+                </article>
+                <article class="card card-wide">
+                    <div class="card-icon" aria-hidden="true">🗓️</div>
+                    <h3 data-i18n="f.more.t">And more</h3>
+                    <p data-i18n="f.more.d">Hijri calendar, the 99 Names of Allah, Muslim radio, live streams from Makkah and Madinah, a desktop widget, a monthly timetable as PDF and 11 colour themes.</p>
+                </article>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Download Section -->
-<section id="download" class="download">
-    <div class="container">
-        <h2 class="section-title" data-i18n="download.title">Download Salaty Time</h2>
-        <p class="section-subtitle" data-i18n="download.subtitle">Available for Windows, macOS, and Linux</p>
-        <div class="download-grid">
-            <div class="download-card">
-                <div class="platform-icon">
-                    <svg width="64" height="64" viewBox="0 0 88 88" fill="currentColor">
-                        <path d="M0 12.402l35.687-4.8602.0156 34.423-35.67.20313zm35.67 33.529.0277 34.453-35.67-4.9041-.002-29.78zm4.3261-39.025l47.318-6.906v41.527l-47.318.37565zm47.329 39.349v41.527l-47.318-6.9062-.0111-34.739z"/>
-                    </svg>
+    <!-- Tour -->
+    <section class="section section-alt" id="tour" aria-labelledby="tour-title">
+        <div class="container">
+            <header class="section-head">
+                <h2 id="tour-title" data-i18n="tour.title">Take a look inside</h2>
+                <p data-i18n="tour.lead">Real screenshots of the app.</p>
+            </header>
+            <div class="tabs" role="tablist" aria-labelledby="tour-title">
+                <button role="tab" type="button" id="tab-index" aria-controls="tour-panel" aria-selected="true" data-tab="index" data-i18n="tab.index">Prayer times</button>
+                <button role="tab" type="button" id="tab-quran" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-tab="quran" data-i18n="tab.quran">Quran</button>
+                <button role="tab" type="button" id="tab-albums" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-tab="albums" data-i18n="tab.albums">Audio</button>
+                <button role="tab" type="button" id="tab-athkar" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-tab="athkar" data-i18n="tab.athkar">Athkar</button>
+                <button role="tab" type="button" id="tab-ramadan" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-tab="ramadan" data-i18n="tab.ramadan">Ramadan</button>
+                <button role="tab" type="button" id="tab-prayer-tracker" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-tab="prayer-tracker" data-i18n="tab.tracker">Tracker</button>
+                <button role="tab" type="button" id="tab-livestreams" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-tab="livestreams" data-i18n="tab.live">Live</button>
+            </div>
+            <div class="tour-panel" id="tour-panel" role="tabpanel" aria-labelledby="tab-index">
+                <img id="tour-img" src="screenshots/en/index.webp" alt="" width="1332" height="907" loading="lazy">
+                <p class="tour-caption" id="tour-caption" data-i18n="cap.index">Today's prayers, the time left, and when the current prayer ends.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust -->
+    <section class="section" aria-labelledby="trust-title">
+        <div class="container">
+            <header class="section-head">
+                <h2 id="trust-title" data-i18n="trust.title">Made with care</h2>
+            </header>
+            <div class="trust">
+                <div>
+                    <h3 data-i18n="trust.offline.t">Works without internet</h3>
+                    <p data-i18n="trust.offline.d">Prayer times are calculated on your computer, and the Quran text, translations and tafsir are inside the app.</p>
                 </div>
-                <h3 data-i18n="download.windows">Windows</h3>
-                <p data-i18n="download.windows.req">Windows 10 or later</p>
-                <a href="https://github.com/yassindaboussi/Salaty/releases/latest/download/Salaty-Time-Setup.exe"
-                   class="btn btn-download" download>
-                    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
-                        <path d="M10 12.586l-4.293-4.293-1.414 1.414L10 15.414l5.707-5.707-1.414-1.414L10 12.586z"/>
-                        <path d="M3 17h14v2H3z"/>
-                    </svg>
-                    <span data-i18n="download.windows.btn">Download .exe</span>
-                </a>
-            </div>
-            <div class="download-card">
-                <div class="platform-icon">
-                    <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.09997 22C7.78997 22.05 6.79997 20.68 5.95997 19.47C4.24997 17 2.93997 12.45 4.69997 9.39C5.56997 7.87 7.12997 6.91 8.81997 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
-                    </svg>
+                <div>
+                    <h3 data-i18n="trust.private.t">Private by default</h3>
+                    <p data-i18n="trust.private.d">No account. Your tracker and settings stay on your computer. Anonymous statistics only if you turn them on.</p>
                 </div>
-                <h3 data-i18n="download.mac">macOS</h3>
-                <p data-i18n="download.mac.req">macOS 13 or later</p>
-                <a href="https://github.com/yassindaboussi/Salaty/releases/latest/download/Salaty-Time-mac-universal.dmg"
-                   class="btn btn-download" download>
-                    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
-                        <path d="M10 12.586l-4.293-4.293-1.414 1.414L10 15.414l5.707-5.707-1.414-1.414L10 12.586z"/>
-                        <path d="M3 17h14v2H3z"/>
-                    </svg>
-                    <span data-i18n="download.mac.btn">Download .dmg</span>
-                </a>
-            </div>
-            <div class="download-card">
-                <div class="platform-icon">
-                    <svg version="1.0" xmlns="http://www.w3.org/2000/svg"
-                         width="60" height="60" viewBox="0 0 100.000000 100.000000" fill="currentColor"
-                         preserveAspectRatio="xMidYMid meet">
-
-                        <g transform="translate(0.000000,100.000000) scale(0.100000,-0.100000)"
-                           fill="currentColor" stroke="none">
-                            <path d="M460 963 c-19 -10 -45 -33 -57 -52 -20 -30 -23 -47 -23 -137 0 -116
-                        -7 -141 -55 -200 -44 -53 -119 -227 -111 -257 7 -27 -28 -67 -60 -67 -36 0
-                        -49 -25 -37 -71 6 -22 6 -42 2 -45 -13 -8 -11 -52 3 -61 7 -4 40 -18 73 -30
-                        l60 -21 -55 -1 c-39 -1 -51 -4 -40 -11 20 -13 690 -13 710 0 11 7 -2 10 -44
-                        10 l-60 0 35 36 c18 20 51 44 71 55 20 10 39 23 43 28 3 6 -9 26 -27 47 -42
-                        48 -58 94 -58 174 0 74 -28 146 -83 215 -66 81 -71 94 -78 203 -5 80 -11 110
-                        -26 130 -49 65 -121 87 -183 55z m3 -48 c-39 -39 -43 -41 -43 -21 0 17 46 56
-                        65 56 7 0 -3 -16 -22 -35z m7 -104 c12 -24 13 -41 1 -41 -5 0 -11 9 -14 21 -8
-                        30 -32 18 -32 -17 -1 -16 -5 -28 -10 -27 -13 3 -18 29 -11 59 8 30 50 33 66 5z
-                        m99 5 c18 -21 10 -70 -12 -74 -16 -3 -17 -1 -6 16 14 22 5 56 -14 49 -6 -2
-                        -12 -15 -12 -29 1 -17 -4 -24 -12 -21 -16 6 -17 45 -1 61 16 16 43 15 57 -2z
-                        m-56 -83 l32 -16 -35 -13 c-19 -7 -53 -13 -75 -13 l-40 0 33 29 c38 35 42 36
-                        85 13z m24 -58 c-16 -14 -41 -25 -57 -25 -31 0 -53 20 -23 21 10 0 34 6 53 13
-                        52 20 58 18 27 -9z m66 -32 c10 -27 25 -66 33 -87 8 -22 23 -51 33 -65 27 -37
-                        41 -97 41 -172 0 -89 28 -112 82 -69 27 21 38 18 38 -10 0 -10 10 -29 21 -44
-                        21 -26 21 -28 3 -41 -11 -8 -22 -15 -26 -15 -4 0 -33 -23 -64 -51 -42 -38 -62
-                        -49 -82 -47 -25 3 -27 6 -26 48 1 76 16 175 28 182 15 10 0 22 -19 15 -10 -4
-                        -15 -19 -15 -46 0 -34 -6 -45 -45 -79 -46 -40 -119 -68 -149 -56 -12 5 -16 0
-                        -16 -20 0 -25 3 -26 53 -26 28 0 67 -4 85 -9 33 -10 33 -10 27 20 -5 22 -3 29
-                        9 29 10 0 16 -9 16 -21 0 -11 5 -29 10 -40 10 -18 6 -19 -119 -19 l-130 0 15
-                        28 c20 38 18 43 -20 101 -35 52 -33 81 2 36 24 -30 32 -32 25 -6 -3 11 -32 41
-                        -64 68 l-60 48 5 53 c3 30 18 79 35 116 17 34 31 67 31 73 0 6 7 24 15 39 8
-                        16 15 41 15 57 0 31 8 33 36 12 10 -8 33 -14 49 -15 32 0 95 33 95 50 0 25 17
-                        6 33 -37z m165 -211 c5 -52 -12 -122 -30 -122 -6 0 -7 9 -3 23 17 54 17 125 1
-                        159 l-17 33 22 -22 c15 -14 23 -38 27 -71z m-454 -223 c64 -88 72 -122 36
-                        -151 -29 -23 -31 -23 -130 11 l-85 28 3 36 c2 20 -1 45 -7 55 -12 23 -1 36 41
-                        46 15 3 35 17 45 31 10 13 23 24 28 24 6 0 36 -36 69 -80z"/>
-                        </g>
-                    </svg>
+                <div>
+                    <h3 data-i18n="trust.sources.t">Checked sources</h3>
+                    <p data-i18n="trust.sources.d">Hadith references link to sunnah.com, Qalun and Warsh come from the King Fahd Complex, translations from QuranEnc.com.</p>
                 </div>
-                <h3 data-i18n="download.linux">Linux</h3>
-                <p data-i18n="download.linux.req">Ubuntu, Debian, Linux Mint</p>
-                <a href="https://github.com/yassindaboussi/Salaty/releases/latest/download/Salaty-Time-linux-amd64.deb"
-                   class="btn btn-download" download>
-                    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
-                        <path d="M10 12.586l-4.293-4.293-1.414 1.414L10 15.414l5.707-5.707-1.414-1.414L10 12.586z"/>
-                        <path d="M3 17h14v2H3z"/>
-                    </svg>
-                    <span data-i18n="download.linux.btn">Download .deb</span>
-                </a>
+                <div>
+                    <h3 data-i18n="trust.open.t">Free and open source</h3>
+                    <p data-i18n="trust.open.d">MIT licence, no ads, and every release is built on GitHub with a checksum you can verify.</p>
+                </div>
             </div>
         </div>
-        <div class="release-info">
-            <p><span data-i18n="download.version">Current version:</span> <strong id="latest-version">v1.5.0</strong> | <span
-                    data-i18n="download.releases">View all releases on</span> <a
-                    href="https://github.com/yassindaboussi/Salaty/releases" target="_blank">GitHub</a></p>
-        </div>
-    </div>
-</section>
+    </section>
 
-<!-- Footer -->
+    <!-- Download -->
+    <section class="section section-alt" id="download" aria-labelledby="download-title">
+        <div class="container">
+            <header class="section-head">
+                <h2 id="download-title" data-i18n="dl.title">Download Salaty Time</h2>
+                <p><span data-i18n="dl.version">Latest version:</span> <strong id="latest-version">v1.5.0</strong></p>
+            </header>
+            <div class="downloads">
+                <article class="dl-card" data-os="windows">
+                    <h3>Windows</h3>
+                    <p data-i18n="dl.win.req">Windows 10 or 11, 64-bit</p>
+                    <a class="btn btn-primary" href="https://github.com/yassindaboussi/Salaty/releases/latest/download/Salaty-Time-Setup.exe" data-i18n="dl.win.btn">Download .exe</a>
+                    <p class="dl-help" data-i18n="dl.win.help">If Windows shows "Windows protected your PC", click More info, then Run anyway.</p>
+                </article>
+                <article class="dl-card" data-os="mac">
+                    <h3>macOS</h3>
+                    <p data-i18n="dl.mac.req">macOS 13 or later, Apple silicon and Intel</p>
+                    <a class="btn btn-primary" href="https://github.com/yassindaboussi/Salaty/releases/latest/download/Salaty-Time-mac-universal.dmg" data-i18n="dl.mac.btn">Download .dmg</a>
+                    <p class="dl-help" data-i18n="dl.mac.help">Open it once, then in System Settings → Privacy &amp; Security click Open Anyway.</p>
+                </article>
+                <article class="dl-card" data-os="linux">
+                    <h3>Linux</h3>
+                    <p data-i18n="dl.linux.req">Ubuntu, Debian, Linux Mint</p>
+                    <a class="btn btn-primary" href="https://github.com/yassindaboussi/Salaty/releases/latest/download/Salaty-Time-linux-amd64.deb" data-i18n="dl.linux.btn">Download .deb</a>
+                    <p class="dl-help"><span data-i18n="dl.linux.help">AppImage and arm64 builds are on the</span> <a href="https://github.com/yassindaboussi/Salaty/releases/latest" data-i18n="dl.releases">releases page</a>.</p>
+                </article>
+            </div>
+            <p class="dl-foot" data-i18n="dl.foot">The app updates itself when a new version comes out.</p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="container narrow">
+            <header class="section-head">
+                <h2 id="faq-title" data-i18n="faq.title">Questions</h2>
+            </header>
+            <div class="faq">
+                <details>
+                    <summary data-i18n="faq.q1">Is it really free?</summary>
+                    <p data-i18n="faq.a1">Yes. No price, no ads and no account. The code is open on GitHub under the MIT licence.</p>
+                </details>
+                <details>
+                    <summary data-i18n="faq.q2">Why does Windows or macOS warn me when I install it?</summary>
+                    <p data-i18n="faq.a2">The installer is not signed with a paid certificate yet, so the system does not know it. Each release on GitHub has a checksum and a build attestation you can check.</p>
+                </details>
+                <details>
+                    <summary data-i18n="faq.q3">Does it work without internet?</summary>
+                    <p data-i18n="faq.a3">Yes for the most important parts: prayer times, the adhan, the Quran text, translations, tafsir and athkar. Recitations need internet unless you download them first.</p>
+                </details>
+                <details>
+                    <summary data-i18n="faq.q4">How are the prayer times calculated?</summary>
+                    <p data-i18n="faq.a4">The app picks the usual method for your country, or you choose one of 23 methods. Asr can follow the standard or the Hanafi rule.</p>
+                </details>
+                <details>
+                    <summary data-i18n="faq.q5">How do I report a problem or suggest an idea?</summary>
+                    <p data-i18n="faq.a5">Use "Send feedback" in the app's Settings, or open an issue on GitHub.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final">
+        <div class="container final-inner">
+            <h2 data-i18n="final.title">Start your day with Salaty Time</h2>
+            <a class="btn btn-primary btn-lg" href="#download" data-i18n="cta.download">Download for free</a>
+        </div>
+    </section>
+</main>
+
 <footer class="footer">
-    <div class="container">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <img src="./assets/icons/app_icon.png" alt="Salaty Time Logo" class="footer-logo">
-                <p data-i18n="footer.tagline">Salaty Time - Islamic Prayer Times Desktop App</p>
-            </div>
-            <div class="footer-links">
-                <div class="footer-column">
-                    <h4 data-i18n="footer.product">Product</h4>
-                    <a href="#features" data-i18n="footer.features">Features</a>
-                    <a href="#download" data-i18n="footer.download">Download</a>
-                    <a href="https://github.com/yassindaboussi/Salaty/releases" target="_blank"
-                       data-i18n="footer.releases">Releases</a>
-                </div>
-                <div class="footer-column">
-                    <h4 data-i18n="footer.community">Community</h4>
-                    <a href="https://github.com/yassindaboussi/Salaty" target="_blank"
-                       data-i18n="footer.github">GitHub</a>
-                    <a href="https://github.com/yassindaboussi/Salaty/issues" target="_blank" data-i18n="footer.issues">Report
-                        Issues</a>
-                </div>
-                <div class="footer-column">
-                    <h4 data-i18n="footer.legal">Legal</h4>
-                    <a href="https://github.com/yassindaboussi/Salaty/blob/main/LICENSE" target="_blank"
-                       data-i18n="footer.license">License (MIT)</a>
-                    <a href="https://github.com/yassindaboussi/Salaty/blob/main/PRIVACY.md" target="_blank"
-                       data-i18n="footer.privacy">Privacy</a>
-                </div>
-            </div>
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <img src="assets/icons/app_icon.png" alt="" width="28" height="28">
+            <span>Salaty Time</span>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; <span id="current-year"></span> <span
-                    data-i18n="footer.copyright">Salaty Time. Developed by</span> <a href="mailto:salatytime@gmail.com">Yassin
-                Daboussi</a>. <span data-i18n="footer.licensed">Licensed under MIT.</span></p>
-        </div>
+        <nav class="footer-links" aria-label="Footer">
+            <a href="https://github.com/yassindaboussi/Salaty/releases" data-i18n="ft.releases">Releases</a>
+            <a href="https://github.com/yassindaboussi/Salaty/issues" data-i18n="ft.issues">Report a problem</a>
+            <a href="https://github.com/yassindaboussi/Salaty/discussions" data-i18n="ft.discussions">Discussions</a>
+            <a href="https://github.com/yassindaboussi/Salaty/blob/main/PRIVACY.md" data-i18n="ft.privacy">Privacy</a>
+            <a href="https://github.com/yassindaboussi/Salaty/blob/main/TERMS.md" data-i18n="ft.terms">Terms</a>
+        </nav>
+        <p class="footer-copy">© <span id="year">2026</span> Yassin Daboussi · <span data-i18n="ft.license">MIT licence</span></p>
     </div>
 </footer>
-
-<script src="script.js"></script>
 </body>
 </html>
