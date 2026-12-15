@@ -66,14 +66,8 @@
                     <span class="control yellow"></span>
                     <span class="control green"></span>
                 </div>
-                <div class="preview-content">
-                    <div class="prayer-card">
-                        <div class="prayer-name" data-i18n="prayer.dhuhr">Dhuhr</div>
-                        <div class="prayer-time">12:30</div>
-                        <div class="prayer-countdown" data-i18n="prayer.countdown">In 2 hours 15 minutes</div>
-                    </div>
-                </div>
-            </div>
+                <img class="preview-shot" data-shot="index" src="screenshots/en/index.webp" alt="Salaty Time" width="1332" height="907">
+                            </div>
         </div>
     </div>
 </section>
@@ -81,38 +75,68 @@
 <!-- Features Section -->
 <section id="features" class="features">
     <div class="container">
-        <h2 class="section-title" data-i18n="features.title">Everything You Need for Your Daily Prayers</h2>
+        <h2 class="section-title" data-i18n="features.title">Everything You Need, Every Day</h2>
         <div class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon">🕌</div>
-                <h3 data-i18n="features.times.title">Accurate Prayer Times</h3>
-                <p data-i18n="features.times.desc">Get precise prayer times for your location using multiple calculation
-                    methods including MWL, ISNA, and Umm al-Qura</p>
+                <h3 data-i18n="features.times.title">Prayer Times</h3>
+                <p data-i18n="features.times.desc">Found for your location with 23 calculation methods, Asr by the standard or Hanafi rule, a desktop widget and a monthly timetable you can export as PDF</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🔔</div>
-                <h3 data-i18n="features.adhan.title">Adhan Notifications</h3>
-                <p data-i18n="features.adhan.desc">Beautiful audio notifications with authentic Adhan recitations.
-                    Customize volume and choose your favorite muezzin</p>
+                <h3 data-i18n="features.adhan.title">Adhan and Reminders</h3>
+                <p data-i18n="features.adhan.desc">Four adhan voices or your own file, a separate Fajr voice, a short tone, and voice reminders before and after the adhan</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h3 data-i18n="features.quran.title">Holy Quran</h3>
+                <p data-i18n="features.quran.desc">Hafs, Qalun and Warsh, 17 translations, short tafsir, bookmarks, search, and listening while you read</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎧</div>
+                <h3 data-i18n="features.audio.title">Audio Archive</h3>
+                <p data-i18n="features.audio.desc">More than 240 reciters, tadabbur and tafsir, downloads to listen offline, Muslim radio and live streams from Makkah and Madinah</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📿</div>
+                <h3 data-i18n="features.athkar.title">Athkar and Tasbih</h3>
+                <p data-i18n="features.athkar.desc">Morning, evening, after prayer and daily-life duas with counters and checked references, a tasbih, and the 99 Names of Allah</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🌙</div>
+                <h3 data-i18n="features.ramadan.title">Ramadan and Fasting</h3>
+                <p data-i18n="features.ramadan.desc">Iftar and suhoor times, a fasting tracker, missed fasts to make up, and reminders for the Sunnah fasts</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3 data-i18n="features.tracker.title">Prayer Tracker</h3>
+                <p data-i18n="features.tracker.desc">Mark each prayer on time or late and see your last 30 days. Saved only on your computer</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🗓️</div>
                 <h3 data-i18n="features.hijri.title">Hijri Calendar</h3>
-                <p data-i18n="features.hijri.desc">View the Islamic calendar with accurate Hijri dates and important
-                    Islamic events</p>
+                <p data-i18n="features.hijri.desc">Islamic events and the White Days, with a date correction of up to two days</p>
             </div>
             <div class="feature-card">
-                <div class="feature-icon">🎨</div>
-                <h3 data-i18n="features.design.title">Beautiful Design</h3>
-                <p data-i18n="features.design.desc">Modern and elegant interface with light and dark themes. Minimalist
-                    design that doesn't distract</p>
+                <div class="feature-icon">📴</div>
+                <h3 data-i18n="features.offline.title">Works Offline</h3>
+                <p data-i18n="features.offline.desc">Prayer times, the Quran text, translations and tafsir work without internet. 11 colour themes</p>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">⚡</div>
-                <h3 data-i18n="features.fast.title">Lightweight & Fast</h3>
-                <p data-i18n="features.fast.desc">Built with Electron for a smooth experience. Minimal resource usage
-                    and instant startup</p>
-            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Screenshots Section -->
+<section id="screenshots" class="screenshots">
+    <div class="container">
+        <h2 class="section-title" data-i18n="shots.title">See the App</h2>
+        <div class="shots-grid">
+            <figure class="shot"><img data-shot="index" src="screenshots/en/index.webp" alt="Prayer times" loading="lazy" width="1332" height="907"><figcaption data-i18n="shots.index">Prayer times</figcaption></figure>
+            <figure class="shot"><img data-shot="quran" src="screenshots/en/quran.webp" alt="Holy Quran" loading="lazy" width="1332" height="907"><figcaption data-i18n="shots.quran">Holy Quran</figcaption></figure>
+            <figure class="shot"><img data-shot="albums" src="screenshots/en/albums.webp" alt="Audio archive" loading="lazy" width="1332" height="907"><figcaption data-i18n="shots.albums">Audio archive</figcaption></figure>
+            <figure class="shot"><img data-shot="athkar" src="screenshots/en/athkar.webp" alt="Athkar" loading="lazy" width="1332" height="907"><figcaption data-i18n="shots.athkar">Athkar</figcaption></figure>
+            <figure class="shot"><img data-shot="prayer-tracker" src="screenshots/en/prayer-tracker.webp" alt="Prayer tracker" loading="lazy" width="1332" height="907"><figcaption data-i18n="shots.prayer-tracker">Prayer tracker</figcaption></figure>
+            <figure class="shot"><img data-shot="ramadan" src="screenshots/en/ramadan.webp" alt="Ramadan" loading="lazy" width="1332" height="907"><figcaption data-i18n="shots.ramadan">Ramadan</figcaption></figure>
         </div>
     </div>
 </section>
@@ -208,7 +232,7 @@
             </div>
         </div>
         <div class="release-info">
-            <p><span data-i18n="download.version">Current version:</span> <strong id="latest-version">v1.1.8</strong> | <span
+            <p><span data-i18n="download.version">Current version:</span> <strong id="latest-version">v1.5.0</strong> | <span
                     data-i18n="download.releases">View all releases on</span> <a
                     href="https://github.com/yassindaboussi/Salaty/releases" target="_blank">GitHub</a></p>
         </div>
@@ -242,7 +266,7 @@
                     <h4 data-i18n="footer.legal">Legal</h4>
                     <a href="https://github.com/yassindaboussi/Salaty/blob/main/LICENSE" target="_blank"
                        data-i18n="footer.license">License (MIT)</a>
-                    <a href="https://github.com/yassindaboussi/Salaty#privacy" target="_blank"
+                    <a href="https://github.com/yassindaboussi/Salaty/blob/main/PRIVACY.md" target="_blank"
                        data-i18n="footer.privacy">Privacy</a>
                 </div>
             </div>

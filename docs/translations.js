@@ -6,7 +6,7 @@ const translations = {
 
         // Hero Section
         'hero.title': 'Never Miss a Prayer',
-        'hero.subtitle': 'Accurate Islamic prayer times and beautiful Adhan notifications - all in one elegant desktop app',
+        'hero.subtitle': "Prayer times, the Holy Quran, athkar and more: a complete Islamic desktop app, free, in Arabic, English and French",
         'hero.download': 'Download Now',
         'hero.learn': 'Learn More',
 
@@ -19,17 +19,32 @@ const translations = {
         'prayer.countdown': 'In 2 hours 15 minutes',
 
         // Features Section
-        'features.title': 'Everything You Need for Your Daily Prayers',
-        'features.times.title': 'Accurate Prayer Times',
-        'features.times.desc': 'Get precise prayer times for your location using multiple calculation methods including MWL, ISNA, and Umm al-Qura',
-        'features.adhan.title': 'Adhan Notifications',
-        'features.adhan.desc': 'Beautiful audio notifications with authentic Adhan recitations. Customize volume and choose your favorite muezzin',
-        'features.hijri.title': 'Hijri Calendar',
-        'features.hijri.desc': 'View the Islamic calendar with accurate Hijri dates and important Islamic events',
-        'features.design.title': 'Beautiful Design',
-        'features.design.desc': 'Modern and elegant interface with light and dark themes. Minimalist design that doesn\'t distract',
-        'features.fast.title': 'Lightweight & Fast',
-        'features.fast.desc': 'Built with Electron for a smooth experience. Minimal resource usage and instant startup',
+        'features.title': "Everything You Need, Every Day",
+        'features.times.title': "Prayer Times",
+        'features.times.desc': "Found for your location with 23 calculation methods, Asr by the standard or Hanafi rule, a desktop widget and a monthly timetable you can export as PDF",
+        'features.adhan.title': "Adhan and Reminders",
+        'features.adhan.desc': "Four adhan voices or your own file, a separate Fajr voice, a short tone, and voice reminders before and after the adhan",
+        'features.quran.title': "Holy Quran",
+        'features.quran.desc': "Hafs, Qalun and Warsh, 17 translations, short tafsir, bookmarks, search, and listening while you read",
+        'features.audio.title': "Audio Archive",
+        'features.audio.desc': "More than 240 reciters, tadabbur and tafsir, downloads to listen offline, Muslim radio and live streams from Makkah and Madinah",
+        'features.athkar.title': "Athkar and Tasbih",
+        'features.athkar.desc': "Morning, evening, after prayer and daily-life duas with counters and checked references, a tasbih, and the 99 Names of Allah",
+        'features.ramadan.title': "Ramadan and Fasting",
+        'features.ramadan.desc': "Iftar and suhoor times, a fasting tracker, missed fasts to make up, and reminders for the Sunnah fasts",
+        'features.tracker.title': "Prayer Tracker",
+        'features.tracker.desc': "Mark each prayer on time or late and see your last 30 days. Saved only on your computer",
+        'features.hijri.title': "Hijri Calendar",
+        'features.hijri.desc': "Islamic events and the White Days, with a date correction of up to two days",
+        'features.offline.title': "Works Offline",
+        'features.offline.desc': "Prayer times, the Quran text, translations and tafsir work without internet. 11 colour themes",
+        'shots.title': "See the App",
+        'shots.index': "Prayer times",
+        'shots.quran': "Holy Quran",
+        'shots.albums': "Audio archive",
+        'shots.athkar': "Athkar",
+        'shots.prayer-tracker': "Prayer tracker",
+        'shots.ramadan': "Ramadan",
 
         // Download Section
         'download.title': 'Download Salaty Time',
@@ -71,7 +86,7 @@ const translations = {
 
         // Hero Section
         'hero.title': 'Ne Manquez Plus Aucune Prière',
-        'hero.subtitle': 'Horaires de prière islamiques précis et belles notifications Adhan - tout dans une application de bureau élégante',
+        'hero.subtitle': "Heures de prière, Saint Coran, athkar et plus : une application islamique complète pour le bureau, gratuite, en arabe, anglais et français",
         'hero.download': 'Télécharger Maintenant',
         'hero.learn': 'En Savoir Plus',
 
@@ -84,17 +99,32 @@ const translations = {
         'prayer.countdown': 'Dans 2 heures 15 minutes',
 
         // Features Section
-        'features.title': 'Tout Ce Dont Vous Avez Besoin Pour Vos Prières Quotidiennes',
-        'features.times.title': 'Horaires de Prière Précis',
-        'features.times.desc': 'Obtenez des horaires de prière précis pour votre emplacement en utilisant plusieurs méthodes de calcul dont MWL, ISNA et Umm al-Qura',
-        'features.adhan.title': 'Notifications Adhan',
-        'features.adhan.desc': 'Belles notifications audio avec des récitations Adhan authentiques. Personnalisez le volume et choisissez votre muezzin préféré',
-        'features.hijri.title': 'Calendrier Hégirien',
-        'features.hijri.desc': 'Consultez le calendrier islamique avec des dates hégiriennes précises et les événements islamiques importants',
-        'features.design.title': 'Design Magnifique',
-        'features.design.desc': 'Interface moderne et élégante avec thèmes clair et sombre. Design minimaliste qui ne distrait pas',
-        'features.fast.title': 'Léger et Rapide',
-        'features.fast.desc': 'Construit avec Electron pour une expérience fluide. Utilisation minimale des ressources et démarrage instantané',
+        'features.title': "Tout ce qu'il vous faut, chaque jour",
+        'features.times.title': "Heures de prière",
+        'features.times.desc': "Calculées pour votre lieu avec 23 méthodes, Asr majoritaire ou hanafite, un widget de bureau et un calendrier mensuel exportable en PDF",
+        'features.adhan.title': "Adhan et rappels",
+        'features.adhan.desc': "Quatre voix d'adhan ou votre propre fichier, une voix à part pour Fajr, une tonalité courte, et des rappels vocaux avant et après l'adhan",
+        'features.quran.title': "Saint Coran",
+        'features.quran.desc': "Hafs, Qalun et Warsh, 17 traductions, tafsir court, signets, recherche, et écoute pendant la lecture",
+        'features.audio.title': "Archive audio",
+        'features.audio.desc': "Plus de 240 récitateurs, tadabbur et tafsir, téléchargements pour écouter hors ligne, radio islamique et directs de La Mecque et Médine",
+        'features.athkar.title': "Athkar et Tasbih",
+        'features.athkar.desc': "Matin, soir, après la prière et invocations du quotidien avec compteurs et références vérifiées, un tasbih, et les 99 noms d'Allah",
+        'features.ramadan.title': "Ramadan et jeûne",
+        'features.ramadan.desc': "Heures de l'iftar et du suhoor, suivi du jeûne, jours à rattraper, et rappels pour les jeûnes de la Sunna",
+        'features.tracker.title': "Suivi des prières",
+        'features.tracker.desc': "Marquez chaque prière à l'heure ou en retard et voyez vos 30 derniers jours. Enregistré uniquement sur votre ordinateur",
+        'features.hijri.title': "Calendrier hégirien",
+        'features.hijri.desc': "Événements islamiques et Jours blancs, avec une correction de la date jusqu'à deux jours",
+        'features.offline.title': "Fonctionne hors ligne",
+        'features.offline.desc': "Heures de prière, texte du Coran, traductions et tafsir fonctionnent sans internet. 11 thèmes de couleurs",
+        'shots.title': "Découvrez l'application",
+        'shots.index': "Heures de prière",
+        'shots.quran': "Saint Coran",
+        'shots.albums': "Archive audio",
+        'shots.athkar': "Athkar",
+        'shots.prayer-tracker': "Suivi des prières",
+        'shots.ramadan': "Ramadan",
 
         // Download Section
         'download.title': 'Télécharger Salaty Time',
@@ -136,7 +166,7 @@ const translations = {
 
         // Hero Section
         'hero.title': 'لن تفوتك صلاة بعد الآن',
-        'hero.subtitle': 'مواقيت الصلاة الإسلامية الدقيقة وإشعارات الأذان الجميلة - كل ذلك في تطبيق سطح مكتب أنيق',
+        'hero.subtitle': "مواقيت الصلاة والقرآن الكريم والأذكار وغيرها: تطبيق إسلامي متكامل لسطح المكتب، مجاني، بالعربية والإنجليزية والفرنسية",
         'hero.download': 'حمّل الآن',
         'hero.learn': 'اعرف المزيد',
 
@@ -149,17 +179,32 @@ const translations = {
         'prayer.countdown': 'بعد ساعتين و 15 دقيقة',
 
         // Features Section
-        'features.title': 'كل ما تحتاجه لصلواتك اليومية',
-        'features.times.title': 'مواقيت صلاة دقيقة',
-        'features.times.desc': 'احصل على مواقيت صلاة دقيقة لموقعك باستخدام طرق حساب متعددة بما في ذلك رابطة العالم الإسلامي وإسنا وأم القرى',
-        'features.adhan.title': 'إشعارات الأذان',
-        'features.adhan.desc': 'إشعارات صوتية جميلة مع تلاوات أذان أصلية. خصص مستوى الصوت واختر مؤذنك المفضل',
-        'features.hijri.title': 'التقويم الهجري',
-        'features.hijri.desc': 'شاهد التقويم الإسلامي بتواريخ هجرية دقيقة والأحداث الإسلامية المهمة',
-        'features.design.title': 'تصميم جميل',
-        'features.design.desc': 'واجهة حديثة وأنيقة مع سمات فاتحة وداكنة. تصميم بسيط لا يشتت الانتباه',
-        'features.fast.title': 'خفيف وسريع',
-        'features.fast.desc': 'مبني بإلكترون لتجربة سلسة. استخدام الحد الأدنى من الموارد وبدء فوري',
+        'features.title': "كل ما تحتاجه في يومك",
+        'features.times.title': "مواقيت الصلاة",
+        'features.times.desc': "تُحسب لموقعك بـ23 طريقة، والعصر على رأي الجمهور أو الحنفي، مع نافذة على سطح المكتب وجدول شهري يمكن تصديره PDF",
+        'features.adhan.title': "الأذان والتذكيرات",
+        'features.adhan.desc': "أربعة أصوات للأذان أو ملف من عندك، وصوت خاص للفجر، ونغمة قصيرة، وتذكيرات صوتية قبل الأذان وبعده",
+        'features.quran.title': "القرآن الكريم",
+        'features.quran.desc': "حفص وقالون وورش، و17 ترجمة، وتفسير مختصر، وعلامات، وبحث، واستماع أثناء القراءة",
+        'features.audio.title': "أرشيف الصوتيات",
+        'features.audio.desc': "أكثر من 240 قارئًا، والتدبر والتفاسير، والتنزيل للاستماع دون إنترنت، وإذاعات إسلامية وبث مباشر من مكة والمدينة",
+        'features.athkar.title': "الأذكار والتسبيح",
+        'features.athkar.desc': "أذكار الصباح والمساء وبعد الصلاة وأدعية اليوم والليلة مع عدّاد ومصادر مُراجَعة، والتسبيح، وأسماء الله الحسنى",
+        'features.ramadan.title': "رمضان والصيام",
+        'features.ramadan.desc': "وقت الإفطار والسحور، ومتابعة الصيام، وأيام القضاء، وتذكيرات بصيام السنة",
+        'features.tracker.title': "متابعة الصلاة",
+        'features.tracker.desc': "سجّل كل صلاة في وقتها أو متأخرة وشاهد آخر 30 يومًا. تُحفظ على حاسوبك فقط",
+        'features.hijri.title': "التقويم الهجري",
+        'features.hijri.desc': "المناسبات الإسلامية والأيام البيض، مع تصحيح التاريخ حتى يومين",
+        'features.offline.title': "يعمل دون إنترنت",
+        'features.offline.desc': "المواقيت ونص القرآن والترجمات والتفسير تعمل دون إنترنت. إحدى عشرة سمة ألوان",
+        'shots.title': "شاهد التطبيق",
+        'shots.index': "مواقيت الصلاة",
+        'shots.quran': "القرآن الكريم",
+        'shots.albums': "أرشيف الصوتيات",
+        'shots.athkar': "الأذكار",
+        'shots.prayer-tracker': "متابعة الصلاة",
+        'shots.ramadan': "رمضان",
 
         // Download Section
         'download.title': 'تحميل Salaty Time',
@@ -238,6 +283,11 @@ function updatePageLanguage(lang) {
         if (translations[lang][key]) {
             element.textContent = translations[lang][key];
         }
+    });
+
+    // Screenshots in the page language
+    document.querySelectorAll('[data-shot]').forEach(img => {
+        img.src = `screenshots/${lang}/${img.dataset.shot}.webp`;
     });
 
     // Update all elements with data-i18n-html attribute (for HTML content)
