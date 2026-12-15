@@ -364,6 +364,46 @@ body {
     line-height: 1.6;
 }
 
+/* Screenshots */
+.preview-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.screenshots {
+    padding: 100px 0;
+    background-color: var(--bg-secondary, #f9fafb);
+}
+
+.shots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+}
+
+.shot {
+    margin: 0;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.shot figcaption {
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: center;
+}
+
 /* Download Section */
 .download {
     padding: 100px 0;
