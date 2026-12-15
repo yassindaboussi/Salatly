@@ -60,6 +60,10 @@ const ACCEPTED = {
     "tar: electron-builder only, unpacks its own build tools at build time",
   "GHSA-9hmx-4f52-v64x":
     "tar: electron-builder only, unpacks its own build tools at build time",
+  "GHSA-5qxq-cgm8-6j7r":
+    "tar: electron-builder only, unpacks its own build tools at build time",
+  "GHSA-343g-5v7x-x325":
+    "tar: electron-builder only, unpacks its own build tools at build time",
   "GHSA-9239-v992-p74f":
     "tar: electron-builder only, unpacks its own build tools at build time",
 };
