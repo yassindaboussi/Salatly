@@ -83,15 +83,35 @@ function recentProblems(places) {
   const placesRe = places.length
     ? new RegExp(places.map(escape).join("|"), "gi")
     : null;
-  return text
+  const lines = text
     .split(/\r?\n/)
-    .filter((line) => /^\[[^\]]+\] \[(error|warn)\]/.test(line))
+    .filter((line) => /^\[[^\]]+\] \[(error|warn)\]/.test(line));
+  return mergeRepeats(lines)
     .slice(-MAX_LOG_LINES)
-    .map((line) => {
+    .map(({ line, count }) => {
       let clean = scrubPaths(line).replace(/\s{2,}/g, " ");
       if (placesRe) clean = clean.replace(placesRe, "<place>");
-      return clean.slice(0, MAX_LINE_LENGTH);
+      clean = clean.slice(0, MAX_LINE_LENGTH);
+      return count > 1 ? `${clean} (×${count})` : clean;
     });
+}
+
+/**
+ * Lines that repeat one after another (same text, only the time differs) become one line
+ * with a count: "[time] [error] (Crash) write EIO (×15)". The first time is kept.
+ * @param {string[]} lines
+ * @returns {{ line: string, count: number }[]}
+ */
+function mergeRepeats(lines) {
+  /** @type {{ line: string, text: string, count: number }[]} */
+  const out = [];
+  for (const line of lines) {
+    const text = line.replace(/^\[[^\]]+\] /, "");
+    const last = out.at(-1);
+    if (last && last.text === text) last.count++;
+    else out.push({ line, text, count: 1 });
+  }
+  return out;
 }
 
 /**
