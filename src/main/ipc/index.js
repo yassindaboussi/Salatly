@@ -49,10 +49,10 @@ function registerIpcHandlers({ getMainWindow }) {
   secureIpc.handle("export-month-pdf", (event, name) =>
     exportPagePdf(event.sender, check.text(name, 100)),
   );
-  // The Haramain live page: the current live video of al-Haram's / an-Nabawi's channel.
+  // The Haramain live page: the current live video of al-Haram / an-Nabawi ({ id, backup }).
   secureIpc.handle("get-haramain-live", (_e, key) =>
     key === "makkah" || key === "madina"
-      ? haramainLive.getLiveVideoId(key)
+      ? haramainLive.getLiveVideo(key)
       : null,
   );
   // Ramadan (Hijri month 9) of a Hijri year, with its times, for the Ramadan page.

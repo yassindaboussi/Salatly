@@ -1,6 +1,7 @@
 "use strict";
 
-// The two live channels: the official ones of the Saudi Broadcasting Authority on YouTube.
+// The two live channels: the official ones of the Saudi Broadcasting Authority on YouTube
+// (Madina has a backup channel too, see services/haramain-live.js).
 // Their current live video comes from the main process (services/haramain-live.js).
 
 /** @typedef {"makkah" | "madina"} ChannelKey */
