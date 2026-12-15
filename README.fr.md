@@ -55,14 +55,20 @@ Une application de bureau qui réunit ce dont un musulman a besoin au quotidien 
 <img src="docs/screenshots/fr/index.webp" width="49%" alt="Heures de prière" />
 <img src="docs/screenshots/fr/features.webp" width="49%" alt="Toutes les fonctionnalités" />
 <br/>
-<img src="docs/screenshots/fr/settings.webp" width="49%" alt="Paramètres" />
+<img src="docs/screenshots/fr/quran.webp" width="49%" alt="Saint Coran avec traduction" />
+<img src="docs/screenshots/fr/albums.webp" width="49%" alt="Archive audio" />
+<br/>
 <img src="docs/screenshots/fr/athkar.webp" width="49%" alt="Athkar" />
+<img src="docs/screenshots/fr/prayer-tracker.webp" width="49%" alt="Suivi des prières" />
+<br/>
+<img src="docs/screenshots/fr/ramadan.webp" width="49%" alt="Ramadan" />
+<img src="docs/screenshots/fr/fasting.webp" width="49%" alt="Jeûnes surérogatoires" />
 <br/>
 <img src="docs/screenshots/fr/tasbih.webp" width="49%" alt="Tasbih" />
 <img src="docs/screenshots/fr/hijri-calendar.webp" width="49%" alt="Calendrier hégirien" />
 <br/>
-<img src="docs/screenshots/fr/albums.webp" width="49%" alt="Archive audio" />
-<img src="docs/screenshots/fr/quran.webp" width="49%" alt="Saint Coran" />
+<img src="docs/screenshots/fr/livestreams.webp" width="49%" alt="Direct de La Mecque et Médine" />
+<img src="docs/screenshots/fr/settings.webp" width="49%" alt="Paramètres" />
 </div>
 
 ---
@@ -70,50 +76,61 @@ Une application de bureau qui réunit ce dont un musulman a besoin au quotidien 
 ## ✨ Fonctionnalités
 
 ### 🕌 Heures de prière
-- Détection de votre position au démarrage (désactivable), avec plusieurs lieux enregistrés
+- Détection de votre position au démarrage (désactivable), plusieurs lieux enregistrés, et un **mode Voyage** qui propose de changer de lieu quand vous voyagez
+- Carte de la prière actuelle : l'heure de fin de la prière, l'heure de Duha, et les moments où l'on ne fait pas de prière surérogatoire
 - Adhan à l'heure de la prière, réglable pour chaque prière (adhan complet, tonalité courte, notification seule ou désactivé), et rappel facultatif un nombre de minutes choisi avant
-- Choix de la voix de l'adhan : cinq enregistrements (La Mecque par défaut), votre propre fichier audio, et une voix à part pour Fajr
+- Choix de la voix de l'adhan : quatre enregistrements (La Mecque par défaut, Médine, Alep, un adhan court), votre propre fichier audio, et une voix à part pour Fajr
+- **Rappels vocaux** en arabe, anglais ou français : « la prière approche », et un hadith avant et après l'adhan
 - Méthode de calcul choisie automatiquement selon votre lieu, ou parmi 23 méthodes (Ligue islamique mondiale, Umm al-Qura, Karachi, ISNA…), et Asr selon l'avis majoritaire ou hanafite
 - Jumu'a affichée à la place de Dhuhr le vendredi
 - Horaires calculés sur votre appareil quand internet n'est pas disponible
 - Horaires supplémentaires à afficher : lever et coucher du soleil, milieu de la nuit et dernier tiers
 - Format 24 heures ou 12 heures
-- Un petit widget sur le bureau avec les cinq prières et le temps restant avant la prochaine
-- Un calendrier mensuel des horaires
+- Un petit widget sur le bureau avec les cinq prières et le temps restant avant la prochaine, qui peut rester au premier plan
+- Un calendrier mensuel des horaires avec les dates hégiriennes, exportable en PDF
+- **Suivi des prières** : marquez chaque prière à l'heure ou en retard, voyez la semaine et les 30 derniers jours, avec une option « jour excusé ». Enregistré uniquement sur votre ordinateur
 
 ### 📖 Saint Coran
-- Un lecteur qui affiche les versets en texte continu, comme dans le Mushaf, et non une carte par verset
+- Un lecteur qui affiche les versets en texte continu, comme dans le Mushaf, et non une carte par verset, aux couleurs de l'application ou sur une **page papier** crème
 - Navigation par sourate ou par juz
 - Trois riwayat : Hafs, Qalun et Warsh (texte de Qalun et Warsh du Complexe du Roi Fahd), toutes disponibles hors connexion
-- 17 traductions : anglais (Sahih International, Muhammad Asad) et 15 langues de QuranEnc.com (français, espagnol, allemand, turc, indonésien, ourdou, bengali, persan, portugais, néerlandais, bosnien, albanais, hindi, swahili, chinois), toutes hors ligne sauf Asad
+- 17 traductions : Sahih International et Muhammad Asad en anglais, et 15 traductions de QuranEnc.com (français, espagnol, allemand, turc, indonésien, ourdou, bengali, persan, portugais, néerlandais, bosnien, albanais, hindi, swahili, chinois), toutes hors ligne sauf Asad
 - Tafsir court (Al-Mukhtasar, de QuranEnc.com) pour chaque verset en arabe, anglais et français, hors ligne : l’icône livre d’un verset ou son menu
 - Reprise de la lecture là où vous vous êtes arrêté, et signets sur n'importe quel verset
+- Copie d'un verset, seul ou avec sa référence
 - Une copie complète du Coran dans l'application, utilisée automatiquement hors connexion
 - Recherche d'un mot dans tous les versets, ou dans une sourate
-- Écoute pendant la lecture : choisissez un récitateur, le verset récité est suivi à l'écran, Espace pour lire ou mettre en pause
+- Écoute pendant la lecture : choisissez un récitateur, le verset récité est suivi à l'écran, Espace pour lire ou mettre en pause, et les sourates téléchargées se lisent hors ligne
 - Numéros de versets dessinés dans le style de chaque riwaya
 - Réglage de la taille du texte (aussi en pinçant le pavé tactile), chiffres arabes ou occidentaux, et mode plein écran
 
 ### 🎧 Archive audio
-- Récitation du Coran : plus de 240 récitateurs avec leur photo, filtres par riwaya (Hafs, Warsh, Qalun…), favoris et liste de lecture
-- Tadabbur : des méditations audio pour chaque sourate
+- Récitation du Coran : plus de 240 récitateurs avec leur photo, filtres par riwaya (Hafs, Warsh, Qalun…) et Coran complet seulement, favoris et liste de lecture
+- Tadabbur : des méditations pour chaque sourate, en vidéo ou en audio seul
 - Tafsir : des livres de tafsir audio (comme le Tafsir d'al-Tabari), classés par sourate
+- **Reprendre l'écoute** là où vous vous êtes arrêté
+- **Téléchargements hors ligne** : téléchargez un récitateur entier ou quelques sourates, et les tafsir, puis écoutez sans internet. Choisissez le dossier et voyez l'espace utilisé dans les Paramètres
+- La lecture continue quand vous changez de page : un mini lecteur dans la barre de titre, et un petit lecteur flottant quand la fenêtre est cachée
 
 ### 🤲 Adoration et outils islamiques
-- **Athkar** 📿 : matin, soir, après la prière, coucher et plus, avec un compteur pour chacun, des références vérifiées sur sunnah.com, et des rappels
+- **Athkar** 📿 : matin, soir, après la prière, coucher, réveil et plus, ainsi que des **invocations de la vie quotidienne** (voyage, repas, mosquée, maladie, pluie, soucis…), avec un compteur pour chacun, des références vérifiées sur sunnah.com, et des rappels
 - **Tasbih** 🔢 : le tasbih après la prière étape par étape, les dhikr de la Sunna, et les vôtres
 - **Les 99 noms d'Allah** 🌟 avec les versets d'où ils viennent
-- **Calendrier hégirien** 🗓️ avec les événements islamiques et les Jours blancs
-- **Jeûnes surérogatoires** 🌙 : lundis et jeudis, Jours blancs, Arafat, Achoura et plus, avec des rappels
-- Outils pour le **Ramadan**, **radio islamique** 📻 et les **directs officiels de La Mecque et Médine**
+- **Calendrier hégirien** 🗓️ avec les événements islamiques et les Jours blancs, le premier jour de la semaine au choix, et une correction de −2 à +2 jours
+- **Jeûnes surérogatoires** 🌙 : lundis et jeudis, Jours blancs, Arafat, Achoura, les premiers jours de Dhou al-Hijja, six jours de Chawwal, avec des rappels, « J'ai jeûné » et les jours où il ne faut pas jeûner
+- **Ramadan** 🌙 : compte à rebours, heures de l'iftar et du suhoor, calendrier, suivi du jeûne, jours à rattraper, et nuits impaires des dix dernières
+- **Radio islamique** 📻 et les **directs officiels de La Mecque et Médine**, avec l'heure à La Mecque
 
-### ⚙️ Paramètres
+### ⚙️ Paramètres et application
 - Un menu latéral avec recherche, ou tout sur une seule page
-- 12 thèmes de couleurs, dont un thème sombre
+- 11 thèmes de couleurs, dont un thème sombre
 - 3 langues (arabe, anglais, français)
+- Fenêtre de rappel : choisissez sa durée, sa taille et son coin, avec un aperçu en direct
 - Chaque modification est enregistrée automatiquement, sans bouton « Enregistrer »
+- Tourne dans la zone de notification et s'ouvre à la connexion
 - Mises à jour dans l'application : suivez le téléchargement, continuez à utiliser l'application, et redémarrez quand cela vous convient
 - « Envoyer un avis » depuis l'application : signalez un problème ou proposez une idée en quelques clics
+- Statistiques d'utilisation anonymes seulement si vous les activez (désactivées par défaut)
 
 ---
 
