@@ -13,7 +13,7 @@ const {
 } = require("../../services/connection-recovery");
 const analytics = require("../../services/analytics");
 const { channelOf } = require("./channels");
-const { playChannel, stop } = require("./player");
+const { playChannel, playingUrl, stop } = require("./player");
 const { renderChannels, renderClock } = require("./panel");
 const { bindPanelFold } = require("./panel-fold");
 
@@ -51,7 +51,10 @@ function initLiveStreamsPage() {
     playChannel(current),
   );
   byId("lvYoutube", HTMLButtonElement).addEventListener("click", () =>
-    ipcRenderer.invoke("open-external", channelOf(current).youtube),
+    ipcRenderer.invoke(
+      "open-external",
+      playingUrl() ?? channelOf(current).youtube,
+    ),
   );
   bindPanelFold();
 
