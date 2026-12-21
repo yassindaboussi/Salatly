@@ -1,12 +1,13 @@
 "use strict";
 
-// The short tafsir of an ayah (Al-Mukhtasar fi Tafsir al-Quran, from QuranEnc.com, bundled in
-// the app's three languages), in a dialog opened from the 📖 icon of an ayah card or the ayah's
-// menu. Built after Quran.com's tafsir view: the Arabic first, a line, then the tafsir; one
-// passage may explain several ayahs ("Explains ayahs 3–4"), and Previous / Next go from passage
-// to passage within the surah (← → too, mirrored in Arabic). Native <dialog>: Tab stays inside,
-// Esc or ✕ or a click outside closes, focus goes back to the icon (W3C APG modal dialog). The
-// title is focused on opening (long text: the reader starts at the top, not on a button).
+// The short tafsir of an ayah (Al-Mukhtasar fi Tafsir al-Quran, Tafsir Center for Quranic Studies,
+// from QuranEnc.com, bundled in Arabic and French; QuranEnc has no English one, so the reader
+// offers no tafsir in English: hasTafsir), in a dialog opened from the 📖 icon of an ayah card or
+// the ayah's menu. Built after Quran.com's tafsir view: the Arabic first, a line, then the tafsir;
+// one passage may explain several ayahs ("Explains ayahs 3–4"), and Previous / Next go from passage
+// to passage within the surah (← → too, mirrored in Arabic). Native <dialog>: Tab stays inside, Esc
+// or ✕ or a click outside closes, focus goes back to the icon (W3C APG modal dialog). The title is
+// focused on opening (long text: the reader starts at the top, not on a button).
 const { ipcRenderer } = require("electron");
 const { t, getLanguage } = require("../../core/i18n");
 const { byId } = require("../../core/dom");
@@ -19,36 +20,40 @@ const { state, fmt, sep } = require("./state");
 const SOURCE_URL = "https://quranenc.com/en/browse/";
 const KEYS = {
   ar: "arabic_mokhtasar",
-  en: "english_mokhtasar",
   fr: "french_mokhtasar",
 };
 
-/** @type {Map<string, Promise<string[][]>>} */
+/** @typedef {{ version: string, surahs: string[][] }} Tafsir */
+
+/** @type {Map<string, Promise<Tafsir>>} */
 const loaded = new Map();
 
 /** The tafsir in a language, surah by surah (loaded once). @param {string} lang */
 function tafsirIn(lang) {
   let data = loaded.get(lang);
   if (!data) {
-    data = fetch(`../../data/tafsir-${lang}.json`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`tafsir ${lang}: ${res.status}`);
-        return res.json();
-      })
-      .then((json) => json.surahs);
+    data = fetch(`../../data/tafsir-${lang}.json`).then((res) => {
+      if (!res.ok) throw new Error(`tafsir ${lang}: ${res.status}`);
+      return /** @type {Promise<Tafsir>} */ (res.json());
+    });
     data.catch(() => loaded.delete(lang)); // try again next time
     loaded.set(lang, data);
   }
   return data;
 }
 
+/** The app's language when the tafsir exists in it, or null. */
 const tafsirLang = () => {
   const lang = getLanguage();
-  return lang === "ar" || lang === "fr" ? lang : "en";
+  return lang === "ar" || lang === "fr" ? lang : null;
 };
+
+/** Is there a tafsir to open: in the app's language, for the Hafs text? */
+const hasTafsir = () => state.riwaya === "hafs" && tafsirLang() !== null;
 
 /** @type {string[]} the open surah's passages, one per ayah */
 let passages = [];
+let version = "";
 /** @type {HTMLElement | null} */
 let opener = null;
 let from = 1;
@@ -67,8 +72,8 @@ function passageAround(ayah) {
 function show(ayah) {
   [from, to] = passageAround(ayah);
   const surah = state.currentSurah;
-  if (!surah) return;
   const lang = tafsirLang();
+  if (!surah || !lang) return;
   const name = getLanguage() === "ar" ? surah.ar : surah.en;
   const ref =
     from === to
@@ -90,16 +95,21 @@ function show(ayah) {
   byId("tafsirBody", HTMLElement).scrollTop = 0;
   byId("tafsirPrev", HTMLButtonElement).disabled = from <= 1;
   byId("tafsirNext", HTMLButtonElement).disabled = to >= passages.length;
-  byId("tafsirSourceLink", HTMLElement).dataset.href =
-    SOURCE_URL + KEYS[/** @type {keyof typeof KEYS} */ (lang)];
+  byId("tafsirSourceText", HTMLElement).textContent = t(
+    "quranTafsirSource",
+  ).replace("{version}", version);
+  byId("tafsirSourceLink", HTMLElement).dataset.href = SOURCE_URL + KEYS[lang];
 }
 
 /** @param {number} ayah @param {HTMLElement | null} [icon]  the icon that opened it */
 async function openTafsir(ayah, icon = null) {
   const surah = state.currentSurah;
-  if (!surah || state.riwaya !== "hafs") return;
+  const lang = tafsirLang();
+  if (!surah || !lang || !hasTafsir()) return;
   try {
-    passages = (await tafsirIn(tafsirLang()))[surah.n - 1] ?? [];
+    const tafsir = await tafsirIn(lang);
+    passages = tafsir.surahs[surah.n - 1] ?? [];
+    version = tafsir.version;
   } catch (err) {
     console.error("Tafsir failed:", err);
     showToast(t("quranTafsirError"), "error");
@@ -164,4 +174,4 @@ function bindTafsirDialog() {
   refreshTooltips();
 }
 
-module.exports = { openTafsir, bindTafsirDialog };
+module.exports = { openTafsir, bindTafsirDialog, hasTafsir };

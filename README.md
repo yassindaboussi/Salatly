@@ -95,7 +95,7 @@ A desktop app that brings together what a Muslim needs every day: prayer times, 
 - Browse by surah or by juz
 - Three riwayat: Hafs, Qalun and Warsh (Qalun and Warsh text from the King Fahd Complex), all available offline
 - 17 translations: Sahih International and Muhammad Asad in English, and 15 translations from QuranEnc.com (French, Spanish, German, Turkish, Indonesian, Urdu, Bengali, Persian, Portuguese, Dutch, Bosnian, Albanian, Hindi, Swahili, Chinese), all offline except Asad
-- Short tafsir (Al-Mukhtasar, from QuranEnc.com) for every ayah in Arabic, English and French, offline: the book icon on an ayah or its menu
+- Short tafsir (Al-Mukhtasar by Tafsir Center for Quranic Studies, from QuranEnc.com) for every ayah in Arabic and French, offline: the book icon on an ayah or its menu
 - Continue reading where you stopped, and bookmark any ayah
 - Copy an ayah, alone or with its reference
 - A complete copy of the Quran inside the app, used automatically when you are offline

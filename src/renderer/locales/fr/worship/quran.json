@@ -12,7 +12,7 @@
   "quranTafsirRange": "Cette explication couvre les versets {from} à {to}",
   "quranTafsirPrev": "Précédent",
   "quranTafsirNext": "Suivant",
-  "quranTafsirSource": "Al-Mukhtasar fi at-Tafsir, source :",
+  "quranTafsirSource": "Al-Mukhtasar fi at-Tafsir, par Tafsir Center for Quranic Studies. Version {version}, source :",
   "quranTafsirError": "Le tafsir n’a pas pu être ouvert.",
   "translationOnlineOnly": "Nécessite une connexion Internet",
   "numeralsLabel": "Chiffres",

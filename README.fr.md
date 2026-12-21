@@ -95,7 +95,7 @@ Une application de bureau qui réunit ce dont un musulman a besoin au quotidien 
 - Navigation par sourate ou par juz
 - Trois riwayat : Hafs, Qalun et Warsh (texte de Qalun et Warsh du Complexe du Roi Fahd), toutes disponibles hors connexion
 - 17 traductions : Sahih International et Muhammad Asad en anglais, et 15 traductions de QuranEnc.com (français, espagnol, allemand, turc, indonésien, ourdou, bengali, persan, portugais, néerlandais, bosnien, albanais, hindi, swahili, chinois), toutes hors ligne sauf Asad
-- Tafsir court (Al-Mukhtasar, de QuranEnc.com) pour chaque verset en arabe, anglais et français, hors ligne : l’icône livre d’un verset ou son menu
+- Tafsir court (Al-Mukhtasar de Tafsir Center for Quranic Studies, via QuranEnc.com) pour chaque verset en arabe et français, hors ligne : l’icône livre d’un verset ou son menu
 - Reprise de la lecture là où vous vous êtes arrêté, et signets sur n'importe quel verset
 - Copie d'un verset, seul ou avec sa référence
 - Une copie complète du Coran dans l'application, utilisée automatiquement hors connexion
