@@ -103,30 +103,6 @@ function position(v) {
   return x === undefined || y === undefined ? undefined : { x, y };
 }
 
-// A saved location as the pages send it back (the whole list comes with "save-settings").
-function savedLocation(v) {
-  if (!isPlainObject(v)) return undefined;
-  const id = text(v.id, 100);
-  const city = text(v.city);
-  const country = text(v.country);
-  if (!id || !city || !country) return undefined;
-  return {
-    id,
-    name: text(v.name) ?? city,
-    city,
-    country,
-    isActive: v.isActive === true,
-    isFavorite: v.isFavorite === true,
-    createdAt: text(v.createdAt, 40) ?? new Date().toISOString(),
-  };
-}
-
-function locations(v) {
-  if (!Array.isArray(v) || v.length === 0 || v.length > 100) return undefined;
-  const list = v.map(savedLocation);
-  return list.every(Boolean) ? list : undefined;
-}
-
 // Every setting a page may change, and how to check it. Anything else is dropped.
 /** An adhan voice id (shared/adhan-voices.js), or undefined. */
 const adhanVoiceId = (v) => (isAdhanVoice(v) ? String(v) : undefined);
@@ -138,8 +114,6 @@ const SETTINGS_SCHEMA = {
   theme: oneOf(THEMES),
   themeChosen: bool,
   language: oneOf(LANGUAGES),
-  city: text,
-  country: text,
   bigScreen: bool,
   travelMode: bool,
   openAtLogin: bool,
@@ -166,8 +140,11 @@ const SETTINGS_SCHEMA = {
   adhanVoiceFajr: (v) => (v === FAJR_SAME_VOICE ? v : adhanVoiceId(v)),
   adhanCustomName: (v) => (v === "" ? "" : text(v)), // "": the file was deleted
   position,
-  locations,
 };
+
+// Sent back with the whole settings, maybe out of date: they change only through the saved
+// locations' own channels ("update-location", "set-active-location"...).
+const LOCATION_KEYS = new Set(["city", "country", "locations"]);
 
 // Keeps the known settings with valid values; logs (once per call) what was dropped.
 // `current`: the saved settings. Pages send the whole settings object back, so keys main
@@ -177,6 +154,7 @@ function settingsChanges(changes, current = {}) {
   const clean = {};
   const dropped = [];
   for (const [key, value] of Object.entries(changes)) {
+    if (LOCATION_KEYS.has(key)) continue;
     const check = Object.hasOwn(SETTINGS_SCHEMA, key)
       ? SETTINGS_SCHEMA[key]
       : null;

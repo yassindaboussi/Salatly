@@ -304,6 +304,7 @@ function updateLocation(locationId, updates) {
   const idx = settingsData.locations?.findIndex((l) => l.id === locationId);
   if (idx == null || idx === -1) return null;
   settingsData.locations[idx] = { ...settingsData.locations[idx], ...updates };
+  syncActiveLocation(); // the active one may have moved to another city
   save();
   return settingsData.locations[idx];
 }

@@ -28,7 +28,7 @@ const {
   initLocationManagementUI,
 } = require("../../components/location-manager");
 const { pageState } = require("./state");
-const { persistSettings } = require("./persist");
+const { persistLocation } = require("./persist");
 const { initNumberSteppers } = require("./steppers");
 const {
   updateAllText,
@@ -60,11 +60,9 @@ function initSettingsPage() {
   initViewSetting();
   initNumberSteppers();
 
-  const locationPicker = initSelectLocation((location) => {
+  const locationPicker = initSelectLocation(async (location) => {
     if (!location?.country || !location?.city) return;
-    state.settings.country = location.country;
-    state.settings.city = location.city;
-    persistSettings();
+    if (!(await persistLocation(location))) return;
     updateHijriText(); // the automatic first day of the week follows the country
     setTimeout(updateCalculationText, 1500); // the automatic method follows it too
   });

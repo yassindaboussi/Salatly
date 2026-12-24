@@ -24,14 +24,37 @@ const METHOD_IDS = [
   7, 0,
 ];
 
-/** "city=…&country=…" for the saved location, then the method and Asr choices. */
-function locationQuery(settings) {
+/** The method and Asr choices: "", "&method=3", "&school=1"... */
+function calculationQuery(settings) {
   const method = settings?.prayerMethod;
-  const city = encodeURIComponent(settings?.city ?? "");
-  const country = encodeURIComponent(settings?.country ?? "");
   const methodPart = METHOD_IDS.includes(method) ? `&method=${method}` : "";
   const schoolPart = settings?.asrSchool === "hanafi" ? "&school=1" : "";
-  return `city=${city}&country=${country}${methodPart}${schoolPart}`;
+  return `${methodPart}${schoolPart}`;
 }
 
-module.exports = { ALADHAN_API, METHOD_IDS, locationQuery };
+/** "city=…&country=…" for the saved location, then the method and Asr choices. */
+function locationQuery(settings) {
+  const city = encodeURIComponent(settings?.city ?? "");
+  const country = encodeURIComponent(settings?.country ?? "");
+  return `city=${city}&country=${country}${calculationQuery(settings)}`;
+}
+
+/**
+ * "Ann Arbor (Thurston)" -> "Ann Arbor": the location detection may add the district. Only for
+ * a name that was not found: "Frankfurt (Oder)" and "Frankfurt" are two different cities.
+ * @param {string | undefined} city
+ * @returns {string} "" when there is nothing to remove
+ */
+function cityWithoutDistrict(city) {
+  const name = String(city ?? "");
+  const short = name.replace(/\s*\(.*$/, "").trim();
+  return short === name.trim() ? "" : short;
+}
+
+module.exports = {
+  ALADHAN_API,
+  METHOD_IDS,
+  calculationQuery,
+  locationQuery,
+  cityWithoutDistrict,
+};

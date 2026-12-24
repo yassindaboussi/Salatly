@@ -19,7 +19,12 @@ async function fetchJson(url, { timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
     signal: AbortSignal.timeout(timeoutMs),
     cache: "no-store", // these are API answers: always ask the server
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) {
+    // `status` tells a refusal from a network failure
+    throw Object.assign(new Error(`HTTP ${res.status}`), {
+      status: res.status,
+    });
+  }
   return res.json();
 }
 
