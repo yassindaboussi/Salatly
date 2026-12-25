@@ -30,7 +30,7 @@ A complete Islamic desktop app: prayer times, the Holy Quran, athkar and more, i
 
 ## 🌙 Overview
 
-A desktop app that brings together what a Muslim needs every day: prayer times, a Quran reader, an audio archive of recitations, tadabbur and tafsir, athkar, and other Islamic tools. It is available in Arabic, English and French, and most important features work without an internet connection.
+A desktop app that brings together what a Muslim needs every day: prayer times, a Quran reader, an audio archive of recitations, tadabbur and tafsir, hadiths, athkar, and other Islamic tools. It is available in Arabic, English and French, and most important features work without an internet connection.
 
 ---
 
@@ -56,7 +56,10 @@ A desktop app that brings together what a Muslim needs every day: prayer times, 
 <img src="docs/screenshots/en/features.webp" width="49%" alt="All features" />
 <br/>
 <img src="docs/screenshots/en/quran.webp" width="49%" alt="Holy Quran with translation" />
+<img src="docs/screenshots/en/hadith.webp" width="49%" alt="Hadith with its explanation" />
+<br/>
 <img src="docs/screenshots/en/albums.webp" width="49%" alt="Audio archive" />
+<img src="docs/screenshots/en/asma.webp" width="49%" alt="The 99 Names of Allah" />
 <br/>
 <img src="docs/screenshots/en/athkar.webp" width="49%" alt="Athkar" />
 <img src="docs/screenshots/en/prayer-tracker.webp" width="49%" alt="Prayer tracker" />
@@ -76,6 +79,7 @@ A desktop app that brings together what a Muslim needs every day: prayer times, 
 ## ✨ Features
 
 ### 🕌 Prayer times
+- **City search**: type your city and pick the right one (state and county shown). The times use its exact coordinates
 - Detects your location at start-up (can be turned off), keeps several saved locations, and **Travel mode** offers to switch when you travel
 - Current prayer card: when the prayer time ends, the Duha time, and the times when no voluntary prayer is made
 - Adhan when the prayer time comes in, set per prayer (full adhan, a short tone, notification only, or off), and an optional reminder a chosen number of minutes before
@@ -83,7 +87,7 @@ A desktop app that brings together what a Muslim needs every day: prayer times, 
 - **Voice reminders** in Arabic, English or French: "the prayer is near", and a hadith before and after the adhan
 - Calculation method chosen automatically for your location, or picked from 23 methods (Muslim World League, Umm al-Qura, Karachi, ISNA…), and Asr by the standard or the Hanafi rule
 - Jumu'ah shown in place of Dhuhr on Fridays
-- Prayer times calculated on your device when the internet is not available
+- Prayer times calculated on your device when the internet or the online service is not available, even on first use
 - Extra times you can show: sunrise, sunset, midnight and the last third of the night
 - 24-hour or 12-hour time format
 - A small desktop widget with all five prayers and the time left until the next one, which can stay on top

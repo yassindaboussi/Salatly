@@ -30,7 +30,7 @@ Une application islamique complète pour ordinateur : heures de prière, le Sain
 
 ## 🌙 Aperçu
 
-Une application de bureau qui réunit ce dont un musulman a besoin au quotidien : les heures de prière, un lecteur du Coran, une archive audio de récitations, de tadabbur et de tafsir, les athkar et d'autres outils islamiques. Elle est disponible en arabe, en anglais et en français, et la plupart des fonctionnalités importantes marchent sans connexion Internet.
+Une application de bureau qui réunit ce dont un musulman a besoin au quotidien : les heures de prière, un lecteur du Coran, une archive audio de récitations, de tadabbur et de tafsir, les hadiths, les athkar et d'autres outils islamiques. Elle est disponible en arabe, en anglais et en français, et la plupart des fonctionnalités importantes marchent sans connexion Internet.
 
 ---
 
@@ -56,7 +56,10 @@ Une application de bureau qui réunit ce dont un musulman a besoin au quotidien 
 <img src="docs/screenshots/fr/features.webp" width="49%" alt="Toutes les fonctionnalités" />
 <br/>
 <img src="docs/screenshots/fr/quran.webp" width="49%" alt="Saint Coran avec traduction" />
+<img src="docs/screenshots/fr/hadith.webp" width="49%" alt="Un hadith avec son explication" />
+<br/>
 <img src="docs/screenshots/fr/albums.webp" width="49%" alt="Archive audio" />
+<img src="docs/screenshots/fr/asma.webp" width="49%" alt="Les 99 noms d'Allah" />
 <br/>
 <img src="docs/screenshots/fr/athkar.webp" width="49%" alt="Athkar" />
 <img src="docs/screenshots/fr/prayer-tracker.webp" width="49%" alt="Suivi des prières" />
@@ -76,6 +79,7 @@ Une application de bureau qui réunit ce dont un musulman a besoin au quotidien 
 ## ✨ Fonctionnalités
 
 ### 🕌 Heures de prière
+- **Recherche de ville** : tapez votre ville et choisissez la bonne (région et comté affichés). Les horaires utilisent ses coordonnées exactes
 - Détection de votre position au démarrage (désactivable), plusieurs lieux enregistrés, et un **mode Voyage** qui propose de changer de lieu quand vous voyagez
 - Carte de la prière actuelle : l'heure de fin de la prière, l'heure de Duha, et les moments où l'on ne fait pas de prière surérogatoire
 - Adhan à l'heure de la prière, réglable pour chaque prière (adhan complet, tonalité courte, notification seule ou désactivé), et rappel facultatif un nombre de minutes choisi avant
@@ -83,7 +87,7 @@ Une application de bureau qui réunit ce dont un musulman a besoin au quotidien 
 - **Rappels vocaux** en arabe, anglais ou français : « la prière approche », et un hadith avant et après l'adhan
 - Méthode de calcul choisie automatiquement selon votre lieu, ou parmi 23 méthodes (Ligue islamique mondiale, Umm al-Qura, Karachi, ISNA…), et Asr selon l'avis majoritaire ou hanafite
 - Jumu'a affichée à la place de Dhuhr le vendredi
-- Horaires calculés sur votre appareil quand internet n'est pas disponible
+- Horaires calculés sur votre appareil quand internet ou le service en ligne n'est pas disponible, même à la première utilisation
 - Horaires supplémentaires à afficher : lever et coucher du soleil, milieu de la nuit et dernier tiers
 - Format 24 heures ou 12 heures
 - Un petit widget sur le bureau avec les cinq prières et le temps restant avant la prochaine, qui peut rester au premier plan
