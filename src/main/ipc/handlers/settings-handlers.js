@@ -51,6 +51,17 @@ function registerSettingsHandlers({
     return settings;
   });
 
+  // Runs a change of the saved locations; when the active place is another one after it, the
+  // prayer times are loaded again.
+  /** @template T @param {() => T} change @returns {T} */
+  const changeLocations = (change) => {
+    const { city, country } = store.get();
+    const result = change();
+    const now = store.get();
+    if (now.city !== city || now.country !== country) onLocationChange?.();
+    return result;
+  };
+
   secureIpc.handle("get-locations", () => store.getLocations());
   secureIpc.handle("add-location", (_e, data) => {
     const loc = check.newLocation(data);
@@ -59,11 +70,13 @@ function registerSettingsHandlers({
   secureIpc.handle("update-location", (_e, id, updates) => {
     const locId = check.locationId(id);
     const clean = check.locationUpdates(updates);
-    return locId && clean ? store.updateLocation(locId, clean) : null;
+    return locId && clean
+      ? changeLocations(() => store.updateLocation(locId, clean))
+      : null;
   });
   secureIpc.handle("delete-location", (_e, id) => {
     const locId = check.locationId(id);
-    return locId ? store.deleteLocation(locId) : false;
+    return locId ? changeLocations(() => store.deleteLocation(locId)) : false;
   });
   secureIpc.handle("set-active-location", (_e, id) => {
     const locId = check.locationId(id);

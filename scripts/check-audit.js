@@ -17,10 +17,9 @@ const ACCEPTED = {
   // only fixed in minimatch 11; electron-builder, asar and glob still need 3 / 5 / 9. Build-time
   // only (not in the installer), and the patterns are our own, never user input.
   "GHSA-g3hv-75wg-m249": "minimatch: build tools only, our own glob patterns",
-  // Dec 2026: electron-builder 26.18 (the newest) still needs tar 7, glob 7 and old minimatch.
+  // Dec 2026: electron-builder 26.18 (the newest) still needs tar 7 and old minimatch.
   // Build-time only (not in the installer); they only read our own files and the build
   // tools electron-builder downloads, never user input.
-  "GHSA-c6wh-w8c3-cv3g": "glob: build tools only, our own glob patterns",
   "GHSA-c859-jr93-m5j4": "minimatch: build tools only, our own glob patterns",
   "GHSA-25mm-r35j-6hgm":
     "tar: electron-builder only, unpacks its own build tools at build time",

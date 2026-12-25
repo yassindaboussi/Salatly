@@ -12,7 +12,7 @@ const { app } = require("electron");
 const fs = require("fs");
 const path = require("path");
 const { fetchJson } = require("./http");
-const { locationQuery } = require("../../shared/aladhan");
+const { cityWithoutDistrict, locationQuery } = require("../../shared/aladhan");
 const { calculateMonth, isCoords, isUsableMeta } = require("./prayer-calc");
 const log = require("./logger").logger("OfflinePrayerTimes");
 
@@ -28,8 +28,8 @@ const GEOCODING_API = "https://geocoding-api.open-meteo.com/v1/search";
 
 /** @type {Store | null} */
 let store = null;
-/** @type {Set<string>} places looked up this run (one try per run) */
-const lookedUp = new Set();
+/** @type {Map<string, Promise<void>>} places looked up this run (one try per run) */
+const lookedUp = new Map();
 
 const storeFile = () =>
   path.join(app.getPath("userData"), "prayer-offline.json");
@@ -69,7 +69,7 @@ const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) =>
  * The town that matches: a populated place (not the country itself), in Aladhan's time zone,
  * named in the right country; the biggest when several match.
  * @param {any[]} results Open-Meteo's answer
- * @param {string} country @param {string} timeZone
+ * @param {string} country @param {string | undefined} timeZone unknown: the country decides
  * @returns {Coords | null}
  */
 function pickPlace(results, country, timeZone) {
@@ -79,24 +79,47 @@ function pickPlace(results, country, timeZone) {
   const best =
     places.find((r) => same(r.country, country) && r.timezone === timeZone) ??
     places.find((r) => same(r.country, country)) ??
-    places.find((r) => r.timezone === timeZone);
+    places.find((r) => timeZone && r.timezone === timeZone);
   const coords = best ? { lat: best.latitude, lng: best.longitude } : null;
   return isCoords(coords) ? coords : null;
 }
 
 /**
- * Looks the location's coordinates up once (in the background, online).
- * @param {LocationSettings} settings @param {string} timeZone
+ * @param {string} city @param {string} country @param {string | undefined} timeZone
+ * @returns {Promise<Coords | null>}
  */
-async function lookUp(settings, timeZone) {
+async function geocode(city, country, timeZone) {
+  const url = `${GEOCODING_API}?name=${encodeURIComponent(city)}&count=10&language=en&format=json`;
+  const json = await fetchJson(url);
+  const results = Array.isArray(json?.results) ? json.results : [];
+  return pickPlace(results, country, timeZone);
+}
+
+/**
+ * Looks the location's coordinates up once (online). Callers meanwhile share the same try.
+ * @param {LocationSettings} settings @param {string} [timeZone]
+ * @returns {Promise<void>}
+ */
+function lookUp(settings, timeZone) {
   const key = placeKey(settings);
-  if (lookedUp.has(key) || load().places[key]) return;
-  lookedUp.add(key);
-  const url = `${GEOCODING_API}?name=${encodeURIComponent(settings.city ?? "")}&count=10&language=en&format=json`;
+  if (load().places[key]) return Promise.resolve();
+  let job = lookedUp.get(key);
+  if (!job) {
+    job = findPlace(settings, timeZone);
+    lookedUp.set(key, job);
+  }
+  return job;
+}
+
+/** @param {LocationSettings} settings @param {string | undefined} timeZone */
+async function findPlace(settings, timeZone) {
+  const key = placeKey(settings);
+  const country = settings.country ?? "";
+  const short = cityWithoutDistrict(settings.city);
   try {
-    const json = await fetchJson(url);
-    const results = Array.isArray(json?.results) ? json.results : [];
-    const coords = pickPlace(results, settings.country ?? "", timeZone);
+    const coords =
+      (await geocode(settings.city ?? "", country, timeZone)) ??
+      (short ? await geocode(short, country, timeZone) : null);
     if (!coords) {
       log.info(`no coordinates found for ${key}`);
       return;
@@ -107,6 +130,16 @@ async function lookUp(settings, timeZone) {
     lookedUp.delete(key); // try again on a later call
     log.info(`looking up ${key} failed:`, err.message);
   }
+}
+
+/**
+ * The location's coordinates: saved, or looked up now when `online`.
+ * @param {LocationSettings} settings @param {boolean} online
+ * @returns {Promise<Coords | null>}
+ */
+async function coordsOf(settings, online) {
+  if (online) await lookUp(settings);
+  return load().places[placeKey(settings)] ?? null;
 }
 
 /**
@@ -147,4 +180,4 @@ function calculate(settings, year, month) {
   return days;
 }
 
-module.exports = { remember, calculate, pickPlace };
+module.exports = { remember, calculate, coordsOf, pickPlace };
