@@ -18,11 +18,9 @@
 //   about.js        app version, contact, update check and install
 //   persist.js      saving the settings (right away or after a short pause)
 //   state.js        the theme picked on the page
-// The location settings are components/location-picker.js and components/location-manager.js.
-const {
-  setupConnectionRecovery,
-} = require("../../services/connection-recovery");
-const { initSelectLocation } = require("../../components/location-picker");
+// The location settings are components/location-picker.js, components/city-search.js
+// and components/location-manager.js.
+const { initLocationPicker } = require("../../components/location-picker");
 const { state } = require("../../core/store");
 const {
   initLocationManagementUI,
@@ -60,18 +58,12 @@ function initSettingsPage() {
   initViewSetting();
   initNumberSteppers();
 
-  const locationPicker = initSelectLocation(async (location) => {
-    if (!location?.country || !location?.city) return;
-    if (!(await persistLocation(location))) return;
+  initLocationPicker(async (place) => {
+    if (!(await persistLocation(place))) return false;
     updateHijriText(); // the automatic first day of the week follows the country
     setTimeout(updateCalculationText, 1500); // the automatic method follows it too
+    return true;
   });
-  // Only the country/city lists come from the network. Re-running the whole init here would
-  // add every listener twice and fail on the already-created Tom Select pickers.
-  setupConnectionRecovery(async () => {
-    const picker = await locationPicker;
-    await picker?.reloadIfEmpty();
-  }, "Settings");
   initLocationManagementUI();
   initAboutSection();
 

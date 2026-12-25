@@ -26,6 +26,7 @@ const INVOKE = {
   "close-window": true,
   "delete-location": true,
   "detect-location": true,
+  "search-places": true,
   "downloads-list": true,
   "downloads-start": true,
   "downloads-stop": true,

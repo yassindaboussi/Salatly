@@ -8,9 +8,10 @@
 //
 // No Electron here: plain functions of their inputs.
 const { PrayTime } = require("praytime");
+const { isCoords, isTimeZone } = require("../../shared/location");
 
 /**
- * @typedef {{ lat: number, lng: number }} Coords
+ * @typedef {import("../../shared/location").Coords} Coords
  * @typedef {{ timings: Record<string, string>, date: any, meta: any }} PrayerDay
  */
 
@@ -45,23 +46,6 @@ class AladhanPrayTime extends PrayTime {
 
 /** @param {unknown} n */
 const isNumber = (n) => typeof n === "number" && Number.isFinite(n);
-
-/** @param {any} coords @returns {coords is Coords} */
-const isCoords = (coords) =>
-  isNumber(coords?.lat) &&
-  isNumber(coords?.lng) &&
-  Math.abs(coords.lat) <= 90 &&
-  Math.abs(coords.lng) <= 180;
-
-/** @param {string} timeZone */
-function isTimeZone(timeZone) {
-  try {
-    new Intl.DateTimeFormat("en", { timeZone });
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 /** @param {any} meta an Aladhan answer's meta @returns {boolean} */
 const isUsableMeta = (meta) =>
@@ -319,6 +303,5 @@ module.exports = {
   calculateDay,
   calculateMonth,
   hijriMonthDays,
-  isCoords,
   isUsableMeta,
 };

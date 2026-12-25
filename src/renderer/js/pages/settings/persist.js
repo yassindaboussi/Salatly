@@ -7,6 +7,7 @@ const { state } = require("../../core/store");
 const { showToast } = require("../../core/toast");
 const analytics = require("../../services/analytics");
 const { showSaved } = require("./saved-status");
+const { placeOf } = require("../../../../shared/location");
 
 async function persistSettings() {
   try {
@@ -21,26 +22,24 @@ async function persistSettings() {
 }
 
 /**
- * The country and city lists change the active saved location.
- * @param {{ city: string, country: string }} place
+ * The city search and the detection change the active saved location.
+ * @param {import("../../../../shared/location").Place} place
  * @returns {Promise<boolean>} saved
  */
-async function persistLocation({ city, country }) {
+async function persistLocation(place) {
   try {
     const locations = await ipcRenderer.invoke("get-locations");
     const active = locations.find((loc) => loc.isActive);
     // a location named after its city takes the new city's name; "Home" stays "Home"
-    const name = active?.name === active?.city ? city : active?.name;
+    const name = active?.name === active?.city ? place.city : active?.name;
     const saved =
       active &&
       (await ipcRenderer.invoke("update-location", active.id, {
         name,
-        city,
-        country,
+        ...placeOf(place),
       }));
     if (!saved) throw new Error("no active location");
-    state.settings.city = city;
-    state.settings.country = country;
+    Object.assign(state.settings, placeOf(place));
     showSaved();
     return true;
   } catch (err) {

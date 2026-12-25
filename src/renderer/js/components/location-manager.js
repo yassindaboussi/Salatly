@@ -1,20 +1,20 @@
 "use strict";
 
-const TomSelect = require("tom-select").default;
 const { t } = require("../core/i18n");
 const { showToast } = require("../core/toast");
 const { showConfirmDialog } = require("./confirm-dialog");
 const locationManager = require("../services/locations");
-const { fetchCountries, fetchCities } = require("../services/api/countries");
+const { createCitySearch, labelOf } = require("./city-search");
+const { placeOf } = require("../../../shared/location");
 const analytics = require("../services/analytics");
 const { html, setHtml } = require("../utils/html");
 const { byId, queryAll } = require("../core/dom");
 
 let currentEditingLocationId = null;
-/** @type {InstanceType<typeof TomSelect> | null} */
-let locationCountrySelect = null;
-/** @type {InstanceType<typeof TomSelect> | null} */
-let locationCitySelect = null;
+/** @type {ReturnType<typeof createCitySearch> | null} */
+let citySearch = null;
+/** @type {import("../../../shared/location").Place | null} the place picked in the form */
+let pickedPlace = null;
 
 function initLocationManagementUI() {
   const manageLocationsBtn = document.getElementById("manageLocationsBtn");
@@ -31,6 +31,15 @@ function initLocationManagementUI() {
   if (!modal || !addEditModal) {
     return;
   }
+
+  citySearch = createCitySearch(
+    byId("locationCityInput", HTMLInputElement),
+    (place) => {
+      pickedPlace = place;
+      const nameInput = byId("locationNameInput", HTMLInputElement);
+      if (!nameInput.value.trim()) nameInput.value = place.city;
+    },
+  );
 
   modal.classList.remove("active");
   addEditModal.classList.remove("active");
@@ -80,11 +89,10 @@ function initLocationManagementUI() {
   });
 
   if (addLocationBtn) {
-    addLocationBtn.addEventListener("click", async () => {
+    addLocationBtn.addEventListener("click", () => {
       currentEditingLocationId = null;
       updateLocationModalTitles();
       addEditModal.classList.add("active");
-      await initLocationSelects();
     });
   }
 
@@ -143,7 +151,7 @@ async function loadLocationsList() {
           ${location.isFavorite ? html`<i class="fas fa-star location-item-star" aria-hidden="true"></i>` : ""}
         </div>
         <div class="location-item-place">
-          <i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${location.city}, ${location.country}
+          <i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${labelOf(location)}
         </div>
       </div>
       <div class="location-actions">
@@ -198,63 +206,6 @@ async function loadLocationsList() {
   });
 }
 
-async function _loadCitiesForCountry(country) {
-  // Only called once initLocationSelects() has created the pickers.
-  if (!locationCitySelect) return;
-  locationCitySelect.clear();
-  locationCitySelect.clearOptions();
-  locationCitySelect.disable();
-
-  if (!country) return;
-
-  try {
-    const cities = await fetchCities(country);
-    if (cities.length) {
-      locationCitySelect.addOptions(cities.map((city) => ({ name: city })));
-      locationCitySelect.enable();
-    }
-  } catch (e) {
-    console.error("[LocationUI] Error loading cities:", e);
-  }
-}
-
-function initLocationSelects() {
-  const commonConfig = {
-    valueField: "name",
-    labelField: "name",
-    searchField: ["name"],
-    maxOptions: 500,
-  };
-
-  if (locationCountrySelect) locationCountrySelect.destroy();
-  if (locationCitySelect) locationCitySelect.destroy();
-
-  locationCitySelect = new TomSelect("#locationCityInput", {
-    ...commonConfig,
-    placeholder: t("selectCity"),
-  });
-  locationCitySelect.disable();
-
-  locationCountrySelect = new TomSelect("#locationCountryInput", {
-    ...commonConfig,
-    placeholder: t("selectCountry"),
-  });
-
-  locationCountrySelect.on("change", async (value) => {
-    await _loadCitiesForCountry(value);
-  });
-
-  return fetchCountries()
-    .then((countries) => {
-      locationCountrySelect?.addOptions(countries);
-      return countries;
-    })
-    .catch((e) => {
-      console.error("[LocationUI] Error loading countries:", e);
-      return [];
-    });
-}
-
 async function editLocation(locationId) {
   const locations = await locationManager.getLocations();
   const location = locations.find((loc) => loc.id === locationId);
@@ -272,16 +223,9 @@ async function editLocation(locationId) {
 
   updateLocationModalTitles();
 
+  pickedPlace = placeOf(location);
+  citySearch?.show(pickedPlace);
   addEditModal.classList.add("active");
-
-  try {
-    await initLocationSelects();
-    locationCountrySelect?.setValue(location.country);
-    await _loadCitiesForCountry(location.country);
-    locationCitySelect?.setValue(location.city);
-  } catch (e) {
-    console.error("[LocationUI] editLocation: failed to pre-fill selects:", e);
-  }
 }
 
 async function saveLocation() {
@@ -289,8 +233,6 @@ async function saveLocation() {
   const favoriteToggle = byId("locationFavoriteToggle", HTMLInputElement);
 
   const name = nameInput.value.trim();
-  const country = locationCountrySelect ? locationCountrySelect.getValue() : "";
-  const city = locationCitySelect ? locationCitySelect.getValue() : "";
   const isFavorite = favoriteToggle.checked;
 
   if (!name) {
@@ -298,12 +240,12 @@ async function saveLocation() {
     return;
   }
 
-  if (!country || !city) {
-    showToast(t("selectCountryAndCity"), "error");
+  if (!pickedPlace) {
+    showToast(t("selectPlace"), "error");
     return;
   }
 
-  const locationData = { name, country, city, isFavorite };
+  const locationData = { name, ...pickedPlace, isFavorite };
   let success;
 
   if (currentEditingLocationId) {
@@ -331,12 +273,8 @@ function resetAddEditForm() {
   byId("locationNameInput", HTMLInputElement).value = "";
   byId("locationFavoriteToggle", HTMLInputElement).checked = true;
 
-  if (locationCountrySelect) {
-    locationCountrySelect.clear();
-  }
-  if (locationCitySelect) {
-    locationCitySelect.clear();
-  }
+  pickedPlace = null;
+  citySearch?.show(null);
 }
 
 module.exports = {

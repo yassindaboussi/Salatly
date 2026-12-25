@@ -54,6 +54,7 @@ export type InvokeChannel =
   | "open-external"
   | "resize-window"
   | "save-settings"
+  | "search-places"
   | "send-feedback"
   | "set-active-location"
   | "take-crash-report"

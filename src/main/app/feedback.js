@@ -56,14 +56,14 @@ function installType() {
 }
 
 /**
- * The city, country and location names the user saved: never put in a message.
+ * The city, state, country and location names the user saved: never put in a message.
  * @param {any} settings
  * @returns {string[]}
  */
 function privatePlaces(settings) {
-  const places = [settings?.city, settings?.country];
+  const places = [settings?.city, settings?.region, settings?.country];
   for (const loc of settings?.locations ?? [])
-    places.push(loc?.name, loc?.city, loc?.country);
+    places.push(loc?.name, loc?.city, loc?.region, loc?.country);
   return places.filter((p) => typeof p === "string" && p.trim().length > 1);
 }
 
@@ -89,7 +89,9 @@ function recentProblems(places) {
   return mergeRepeats(lines)
     .slice(-MAX_LOG_LINES)
     .map(({ line, count }) => {
-      let clean = scrubPaths(line).replace(/\s{2,}/g, " ");
+      let clean = scrubPaths(line)
+        .replace(/\s{2,}/g, " ")
+        .replace(/\b(latitude|longitude)=-?[\d.]+/g, "$1=<place>");
       if (placesRe) clean = clean.replace(placesRe, "<place>");
       clean = clean.slice(0, MAX_LINE_LENGTH);
       return count > 1 ? `${clean} (×${count})` : clean;

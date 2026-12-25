@@ -54,6 +54,7 @@
     .tb-counter,
     .tb-panel-body,
     .tb-editor,
+    .city-search-list,
     .ts-dropdown-content
   ) {
   direction: ltr;
@@ -101,6 +102,7 @@
     .tb-counter,
     .tb-panel-body,
     .tb-editor,
+    .city-search-list,
     .ts-dropdown-content
   )
   > * {

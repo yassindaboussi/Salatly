@@ -1,8 +1,9 @@
 /**
  * aladhan.js — shared between main process and renderer.
  *
- * The single place that builds the location part of every Aladhan prayer-time request
- * (home page, adhan timer, widget, monthly table, Ramadan page), so all of them ask for
+ * The single place that builds the location part of every Aladhan prayer-time request: the
+ * coordinates, or the city's name for a location saved without them (before the city search).
+ * (Home page, adhan timer, widget, monthly table, Ramadan page), so all of them ask for
  * the same calculation method and therefore show the same Fajr/Isha times.
  *
  * Calculation method (Settings, prayerMethod): "auto" (the default) sends no `method`, and the
@@ -15,6 +16,8 @@
  */
 
 "use strict";
+
+const { isCoords } = require("./location");
 
 const ALADHAN_API = "https://api.aladhan.com/v1";
 
@@ -32,8 +35,14 @@ function calculationQuery(settings) {
   return `${methodPart}${schoolPart}`;
 }
 
-/** "city=…&country=…" for the saved location, then the method and Asr choices. */
+/**
+ * "latitude=…&longitude=…" (or "city=…&country=…") for the saved location, then the method and
+ * Asr choices.
+ */
 function locationQuery(settings) {
+  const coords = settings?.coords;
+  if (isCoords(coords))
+    return `latitude=${coords.lat}&longitude=${coords.lng}${calculationQuery(settings)}`;
   const city = encodeURIComponent(settings?.city ?? "");
   const country = encodeURIComponent(settings?.country ?? "");
   return `city=${city}&country=${country}${calculationQuery(settings)}`;

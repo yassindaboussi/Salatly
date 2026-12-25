@@ -14,17 +14,15 @@ const aladhan = require("./aladhan");
 const islamicCalendar = require("./islamic-calendar");
 const offline = require("./offline-prayer-times");
 const prayerCalc = require("./prayer-calc");
-const {
-  calculationQuery,
-  cityWithoutDistrict,
-  locationQuery,
-} = require("../../shared/aladhan");
+const { cityWithoutDistrict, locationQuery } = require("../../shared/aladhan");
+const { isCoords } = require("../../shared/location");
 
 /**
  * One day for the location, in the shape of Aladhan's single-day endpoint.
  * @typedef {{ timings: Record<string, string>, date: any, meta: any }} PrayerDay
- * @typedef {{ city?: string, country?: string, hijriAdjustment?: number }} LocationSettings
- *   the saved settings (city, country, Hijri date correction)
+ * @typedef {{ city?: string, country?: string, hijriAdjustment?: number,
+ *   coords?: import("../../shared/location").Coords, timeZone?: string }} LocationSettings
+ *   the saved settings (place, Hijri date correction)
  */
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -78,10 +76,12 @@ async function timetable(key) {
  * @param {number} month
  */
 const monthKey = (settings, year, month) =>
-  `/calendarByCity?${locationQuery(settings)}&month=${month}&year=${year}`;
+  isCoords(settings.coords)
+    ? `/calendar/${year}/${month}?${locationQuery(settings)}`
+    : `/calendarByCity?${locationQuery(settings)}&month=${month}&year=${year}`;
 
 /**
- * The month for a city Aladhan does not know (it answers with an error): asked again without
+ * For a location saved by name only: the month for a city Aladhan does not know (it answers with an error): asked again without
  * the district in brackets, then by the city's coordinates. What an earlier try saved is
  * also used offline.
  * @param {LocationSettings} settings
@@ -90,6 +90,7 @@ const monthKey = (settings, year, month) =>
  * @returns {Promise<PrayerDay[] | null>}
  */
 async function unknownCityMonth(settings, year, month) {
+  if (isCoords(settings.coords)) return null; // no name to look up
   const refused = aladhan.wasRefused(monthKey(settings, year, month));
 
   const city = cityWithoutDistrict(settings.city);
@@ -101,7 +102,7 @@ async function unknownCityMonth(settings, year, month) {
 
   const coords = await offline.coordsOf(settings, refused);
   if (!coords) return null;
-  const key = `/calendar/${year}/${month}?latitude=${coords.lat}&longitude=${coords.lng}${calculationQuery(settings)}`;
+  const key = monthKey({ ...settings, coords }, year, month);
   return refused || aladhan.has(key) ? timetable(key) : null;
 }
 
@@ -136,8 +137,11 @@ async function getHijriMonth(settings, hijriYear, hijriMonth) {
   if (!settings?.city || !settings?.country) return null;
   const adjustment = islamicCalendar.adjustmentOf(settings);
   if (!adjustment) {
+    const calendar = isCoords(settings.coords)
+      ? "hijriCalendar"
+      : "hijriCalendarByCity";
     const month = await timetable(
-      `/hijriCalendarByCity/${hijriYear}/${hijriMonth}?${locationQuery(settings)}`,
+      `/${calendar}/${hijriYear}/${hijriMonth}?${locationQuery(settings)}`,
     );
     if (month) return month;
   }

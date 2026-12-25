@@ -80,6 +80,7 @@
     .rd-tab[aria-selected="true"],
     .location-switcher-item.active,
     .widget-toggle-btn--active,
+    .city-search-option[aria-selected="true"],
     .ts-dropdown .option.active
   ) {
     forced-color-adjust: none;
@@ -123,6 +124,7 @@
       .rd-tab[aria-selected="true"],
       .location-switcher-item.active,
       .widget-toggle-btn--active,
+      .city-search-option[aria-selected="true"],
       .ts-dropdown .option.active
     )
     * {

@@ -6,6 +6,11 @@
 const log = require("../services/logger").logger("IPC");
 const { TYPES: FAST_TYPES } = require("../../shared/fasting-rules");
 const { METHOD_IDS } = require("../../shared/aladhan");
+const {
+  PLACE_KEYS,
+  isTimeZone,
+  roundedCoords,
+} = require("../../shared/location");
 const { EXTRA_TIME_KEYS } = require("../../shared/prayerUtils");
 const { isAdhanVoice, FAJR_SAME_VOICE } = require("../../shared/adhan-voices");
 
@@ -144,7 +149,7 @@ const SETTINGS_SCHEMA = {
 
 // Sent back with the whole settings, maybe out of date: they change only through the saved
 // locations' own channels ("update-location", "set-active-location"...).
-const LOCATION_KEYS = new Set(["city", "country", "locations"]);
+const LOCATION_KEYS = new Set([...PLACE_KEYS, "locations"]);
 
 // Keeps the known settings with valid values; logs (once per call) what was dropped.
 // `current`: the saved settings. Pages send the whole settings object back, so keys main
@@ -173,16 +178,31 @@ function settingsChanges(changes, current = {}) {
 
 // ── Saved locations ──────────────────────────────────────────────────────────
 
-// "add-location": { name?, city, country, isFavorite? }
-function newLocation(v) {
-  if (!isPlainObject(v)) return undefined;
+// A place of the city search or the detection; only the city and country are required.
+function place(v) {
   const city = text(v.city);
   const country = text(v.country);
   if (!city || !country) return undefined;
+  const code = text(v.countryCode, 2);
+  const timeZone = text(v.timeZone, 64);
   return {
-    name: text(v.name),
     city,
     country,
+    region: text(v.region),
+    countryCode: code && /^[A-Z]{2}$/.test(code) ? code : undefined,
+    timeZone: timeZone && isTimeZone(timeZone) ? timeZone : undefined,
+    coords: roundedCoords(v.coords),
+  };
+}
+
+// "add-location": { name?, isFavorite?, ...place }
+function newLocation(v) {
+  if (!isPlainObject(v)) return undefined;
+  const at = place(v);
+  if (!at) return undefined;
+  return {
+    name: text(v.name),
+    ...at,
     isFavorite: v.isFavorite === true,
   };
 }
@@ -190,12 +210,16 @@ function newLocation(v) {
 // "update-location": only the fields a user can edit.
 function locationUpdates(v) {
   if (!isPlainObject(v)) return undefined;
+  /** @type {Record<string, any>} */
   const out = {};
-  for (const key of ["name", "city", "country"]) {
-    if (v[key] === undefined) continue;
-    const s = text(v[key]);
-    if (s === undefined) return undefined;
-    out[key] = s;
+  if (v.name !== undefined) {
+    out.name = text(v.name);
+    if (out.name === undefined) return undefined;
+  }
+  if (v.city !== undefined || v.country !== undefined) {
+    const at = place(v); // a place changes as a whole
+    if (!at) return undefined;
+    Object.assign(out, at);
   }
   if (v.isFavorite !== undefined) {
     if (typeof v.isFavorite !== "boolean") return undefined;
@@ -205,6 +229,10 @@ function locationUpdates(v) {
 }
 
 const locationId = (v) => text(v, 100);
+
+// "search-places": what the user typed
+const placeQuery = (v) => text(v, 100);
+const language = (v) => oneOf(LANGUAGES)(v);
 
 // ── Windows ──────────────────────────────────────────────────────────────────
 
@@ -264,6 +292,8 @@ module.exports = {
   newLocation,
   locationUpdates,
   locationId,
+  placeQuery,
+  language,
   windowSize,
   popupData,
   analyticsName,

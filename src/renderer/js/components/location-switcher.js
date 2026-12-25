@@ -6,6 +6,8 @@ const { showConfirmDialog } = require("./confirm-dialog");
 const { state } = require("../core/store");
 const { html, setHtml } = require("../utils/html");
 const { queryAll } = require("../core/dom");
+const { labelOf } = require("./city-search");
+const { isSamePlace } = require("../../../shared/location");
 
 let isDropdownOpen = false;
 
@@ -45,6 +47,21 @@ async function initLocationSwitcher() {
   }, 1500);
 }
 
+/**
+ * Activates the saved location at the detected place, or adds one.
+ * @param {import("../../../shared/location").Place} detected @param {any[]} locations
+ */
+async function switchTo(detected, locations) {
+  const location =
+    locations.find((loc) => isSamePlace(loc, detected)) ??
+    (await locationManager.addLocation({
+      name: detected.city,
+      ...detected,
+      isFavorite: true,
+    }));
+  if (location) await locationManager.setActiveLocation(location.id);
+}
+
 async function checkLocationOnLaunch() {
   try {
     if (state.settings.travelMode !== true) {
@@ -68,46 +85,19 @@ async function checkLocationOnLaunch() {
       return;
     }
 
-    const isDifferent =
-      detected.city !== activeLocation.city ||
-      detected.country !== activeLocation.country;
-
-    if (isDifferent) {
+    if (!isSamePlace(detected, activeLocation)) {
       sessionStorage.setItem("locationPromptShown", "1");
 
       const message = t("locationChangedMessage")
-        .replace(
-          "{currentLocation}",
-          `${activeLocation.city}, ${activeLocation.country}`,
-        )
-        .replace("{detectedLocation}", `${detected.city}, ${detected.country}`);
+        .replace("{currentLocation}", labelOf(activeLocation))
+        .replace("{detectedLocation}", labelOf(detected));
 
       const confirmed = await showConfirmDialog(message, {
         confirmText: t("switchLocation"),
         cancelText: t("cancel"),
       });
 
-      if (confirmed) {
-        const existingLocation = locations.find(
-          (loc) =>
-            loc.city === detected.city && loc.country === detected.country,
-        );
-
-        if (existingLocation) {
-          await locationManager.setActiveLocation(existingLocation.id);
-        } else {
-          const newLocation = await locationManager.addLocation({
-            name: `${detected.city}`,
-            city: detected.city,
-            country: detected.country,
-            isFavorite: true,
-          });
-
-          if (newLocation) {
-            await locationManager.setActiveLocation(newLocation.id);
-          }
-        }
-      }
+      if (confirmed) await switchTo(detected, locations);
     }
   } catch (error) {
     console.error("Error checking location on launch:", error);
@@ -118,27 +108,8 @@ async function handleDetectLocation() {
   try {
     const detected = await locationManager.detectLocation();
 
-    if (detected) {
-      const locations = await locationManager.getLocations();
-      const existingLocation = locations.find(
-        (loc) => loc.city === detected.city && loc.country === detected.country,
-      );
-
-      if (existingLocation) {
-        await locationManager.setActiveLocation(existingLocation.id);
-      } else {
-        const newLocation = await locationManager.addLocation({
-          name: `${detected.city}`,
-          city: detected.city,
-          country: detected.country,
-          isFavorite: true,
-        });
-
-        if (newLocation) {
-          await locationManager.setActiveLocation(newLocation.id);
-        }
-      }
-    }
+    if (detected)
+      await switchTo(detected, await locationManager.getLocations());
   } catch (error) {
     console.error("Error detecting location from dropdown:", error);
   }
@@ -179,7 +150,7 @@ async function updateLocationSwitcher() {
          data-location-id="${location.id}" role="button" tabindex="0">
       <div class="switcher-item-info">
         <div class="switcher-item-name">${location.name}</div>
-        <div class="switcher-item-details">${location.city}, ${location.country}</div>
+        <div class="switcher-item-details">${labelOf(location)}</div>
       </div>
       ${location.isActive ? html`<i class="fas fa-check switcher-check" aria-hidden="true"></i>` : ""}
     </div>

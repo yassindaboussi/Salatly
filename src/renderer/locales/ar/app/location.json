@@ -3,8 +3,6 @@
   "addLocation": "إضافة موقع",
   "editLocation": "تعديل الموقع",
   "locationNameLabel": "اسم الموقع",
-  "locationCountryLabel": "الدولة",
-  "locationCityLabel": "المدينة",
   "favoriteLabel": "إضافة إلى المفضلة",
   "favoriteDescription": "عرض في المبدل السريع",
   "saveLocationLabel": "حفظ الموقع",
@@ -22,9 +20,6 @@
   "cannotDeleteLastLocation": "لا يمكن حذف الموقع الأخير",
   "confirmDeleteLocation": "هل أنت متأكد من حذف هذا الموقع؟",
   "enterLocationName": "الرجاء إدخال اسم الموقع",
-  "selectCountryAndCity": "الرجاء اختيار الدولة والمدينة",
-  "selectCountry": "اختر دولة",
-  "selectCity": "اختر مدينة",
   "travelModeSectionTitle": "وضع السفر",
   "travelModeLabel": "الكشف التلقائي عن الموقع",
   "travelModeDescription": "اكتشاف وتبديل الموقع تلقائيًا أثناء السفر",
@@ -34,5 +29,13 @@
   "locationChangedMessage": "يبدو أنك في {detectedLocation}، ولكن موقعك الحالي مضبوط على {currentLocation}. هل تريد التبديل؟",
   "addNewLocation": "إضافة موقع جديد",
   "switchLocationLabel": "تغيير الموقع",
-  "locationNamePlaceholder": "مثال: المنزل، العمل، العائلة"
+  "locationNamePlaceholder": "مثال: المنزل، العمل، العائلة",
+  "selectPlace": "الرجاء اختيار مدينة من القائمة",
+  "placeSearchPlaceholder": "ابحث عن مدينتك",
+  "searchingPlaces": "جارٍ البحث…",
+  "noPlacesFound": "لم يتم العثور على أي مكان. تحقق من الكتابة أو أضف المنطقة أو الدولة.",
+  "placeSearchFailed": "البحث غير متاح. تحقق من اتصالك بالإنترنت.",
+  "placeHint": "اكتب اسم مدينتك، لا اسم الولاية أو البلد. مثال: Springfield, MA",
+  "placeInexactHint": "قد يحمل أكثر من مكان هذا الاسم. ابحث عن مدينتك واخترها من القائمة للحصول على مواقيت دقيقة.",
+  "placeSource": "أسماء الأماكن:"
 }
