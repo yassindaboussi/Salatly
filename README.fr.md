@@ -104,6 +104,10 @@ Une application de bureau qui réunit ce dont un musulman a besoin au quotidien 
 - Numéros de versets dessinés dans le style de chaque riwaya
 - Réglage de la taille du texte (aussi en pinçant le pavé tactile), chiffres arabes ou occidentaux, et mode plein écran
 
+### 📚 Hadiths
+- Des hadiths avec leur explication, leurs enseignements et leur degré, par thème, de [HadeethEnc.com](https://hadeethenc.com) (texte inchangé, version affichée dans l'application) : 1 790 en français, 2 328 en anglais et 3 582 en arabe, tous hors ligne
+- Recherche avec ou sans les signes diacritiques arabes, hadiths enregistrés, et reprise au dernier hadith lu
+
 ### 🎧 Archive audio
 - Récitation du Coran : plus de 240 récitateurs avec leur photo, filtres par riwaya (Hafs, Warsh, Qalun…) et Coran complet seulement, favoris et liste de lecture
 - Tadabbur : des méditations pour chaque sourate, en vidéo ou en audio seul

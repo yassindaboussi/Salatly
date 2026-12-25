@@ -31,7 +31,7 @@ const POPUP_POSITIONS = new Set(["bottom", "top"]);
 const PRAYERS = new Set(["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"]);
 
 const MAX_TEXT = 200; // a city, a country, a location name
-const MAX_CLIPBOARD = 10_000;
+const MAX_CLIPBOARD = 40_000; // the longest hadith with its translation: 28,000
 
 // ── Basic checks ─────────────────────────────────────────────────────────────
 

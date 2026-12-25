@@ -17,5 +17,6 @@
   "featHintRamadanDay": "Day {day} of Ramadan",
   "featuresMissingFeature": "Missing a feature?",
   "featuresSuggestOne": "Suggest one",
-  "featTrackerDesc": "Tick your five prayers"
+  "featTrackerDesc": "Tick your five prayers",
+  "featHadithDesc": "With explanations, by topic"
 }

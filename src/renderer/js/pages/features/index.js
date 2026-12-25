@@ -11,6 +11,7 @@ const { showHints } = require("./hints");
 /** Tile → page it opens. @type {Record<string, string>} */
 const ROUTES = {
   quran: "quran",
+  hadith: "hadith",
   athkar: "athkar",
   tasbih: "tasbih",
   asma: "asma",
