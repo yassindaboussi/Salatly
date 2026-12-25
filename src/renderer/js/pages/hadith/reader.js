@@ -33,7 +33,7 @@ function bodyHtml(h) {
     <p class="hd-arabic" lang="ar" dir="rtl">${h.ar ?? h.text}</p>
     ${h.ar ? html`<p class="hd-text">${h.text}</p>` : ""}
     <p class="hd-grade">${sourceLine(h)}</p>
-    ${sectionHtml(t("hdExplanation"), html`<p class="hd-text">${h.explanation}</p>`)}
+    ${h.explanation ? sectionHtml(t("hdExplanation"), html`<p class="hd-text">${h.explanation}</p>`) : ""}
     ${h.lessons.length ? sectionHtml(t("hdLessons"), html`<ul class="hd-lessons">${h.lessons.map((x) => html`<li>${x}</li>`)}</ul>`) : ""}
     ${h.words?.length ? sectionHtml(t("hdWords"), html`<dl class="hd-words">${h.words.map(([word, meaning]) => html`<div><dt>${word}</dt><dd>${meaning}</dd></div>`)}</dl>`) : ""}
     <p class="hd-source">${t("hdSource").replace("{version}", state.data.version)} <button type="button" class="hd-link" id="hdSourceLink">${t("hdOpenSource")}</button></p>`;
