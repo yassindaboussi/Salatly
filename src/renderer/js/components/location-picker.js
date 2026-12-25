@@ -69,6 +69,8 @@ async function initSelectLocation(onChange) {
         citySelect.addOptions(cities.map((city) => ({ name: city })));
         citySelect.enable();
         if (defaultCity) {
+          // a detected city may be missing from the list: show it anyway
+          citySelect.addOption({ name: defaultCity });
           citySelect.setValue(defaultCity, true);
           if (notify) onChange?.({ country: countryName, city: defaultCity });
         }

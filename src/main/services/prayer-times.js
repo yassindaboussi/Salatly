@@ -14,7 +14,11 @@ const aladhan = require("./aladhan");
 const islamicCalendar = require("./islamic-calendar");
 const offline = require("./offline-prayer-times");
 const prayerCalc = require("./prayer-calc");
-const { locationQuery } = require("../../shared/aladhan");
+const {
+  calculationQuery,
+  cityWithoutDistrict,
+  locationQuery,
+} = require("../../shared/aladhan");
 
 /**
  * One day for the location, in the shape of Aladhan's single-day endpoint.
@@ -77,6 +81,31 @@ const monthKey = (settings, year, month) =>
   `/calendarByCity?${locationQuery(settings)}&month=${month}&year=${year}`;
 
 /**
+ * The month for a city Aladhan does not know (it answers with an error): asked again without
+ * the district in brackets, then by the city's coordinates. What an earlier try saved is
+ * also used offline.
+ * @param {LocationSettings} settings
+ * @param {number} year
+ * @param {number} month
+ * @returns {Promise<PrayerDay[] | null>}
+ */
+async function unknownCityMonth(settings, year, month) {
+  const refused = aladhan.wasRefused(monthKey(settings, year, month));
+
+  const city = cityWithoutDistrict(settings.city);
+  if (city) {
+    const key = monthKey({ ...settings, city }, year, month);
+    const days = refused || aladhan.has(key) ? await timetable(key) : null;
+    if (days) return days;
+  }
+
+  const coords = await offline.coordsOf(settings, refused);
+  if (!coords) return null;
+  const key = `/calendar/${year}/${month}?latitude=${coords.lat}&longitude=${coords.lng}${calculationQuery(settings)}`;
+  return refused || aladhan.has(key) ? timetable(key) : null;
+}
+
+/**
  * The days of one Gregorian month for the location.
  * @param {LocationSettings} settings
  * @param {number} year
@@ -85,7 +114,9 @@ const monthKey = (settings, year, month) =>
  */
 async function getMonth(settings, year, month) {
   if (!settings?.city || !settings?.country) return null;
-  const days = await timetable(monthKey(settings, year, month));
+  const days =
+    (await timetable(monthKey(settings, year, month))) ??
+    (await unknownCityMonth(settings, year, month));
   if (days) {
     offline.remember(settings, days);
     return days;

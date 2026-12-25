@@ -33,6 +33,8 @@ const MAX_ENTRIES = 60; // the biggest answers (month timetables) are ~40 KB
 let cache = null;
 /** @type {Map<string, Promise<any>>} key -> the download in progress */
 const inFlight = new Map();
+/** @type {Set<string>} keys the server answered with an error (not a network failure) */
+const refused = new Set();
 
 const cacheFile = () =>
   path.join(app.getPath("userData"), "aladhan-cache.json");
@@ -86,6 +88,7 @@ function refresh(key, validate, onRefresh) {
       if (json?.code !== 200 || json.data == null || !validate(json.data)) {
         throw new Error("unexpected answer");
       }
+      refused.delete(key);
       const store = loadCache();
       const old = store.entries[key];
       const changed = JSON.stringify(old?.data) !== JSON.stringify(json.data);
@@ -124,6 +127,9 @@ async function get(key, { maxAgeMs, validate = () => true, onRefresh }) {
   try {
     return await refresh(key, validate, onRefresh);
   } catch (err) {
+    // 429 (too many requests) says nothing about the city: the next try may work
+    if (err.status && err.status !== 429) refused.add(key);
+    else refused.delete(key);
     log.warn(`no data for ${key}:`, err.message);
     return null;
   }
@@ -137,4 +143,12 @@ function has(key) {
   return Boolean(loadCache().entries[key]);
 }
 
-module.exports = { get, has };
+/**
+ * True when the server's last answer for the key was an error, e.g. a city it doesn't know.
+ * @param {string} key
+ */
+function wasRefused(key) {
+  return refused.has(key);
+}
+
+module.exports = { get, has, wasRefused };
