@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://server18.mp3quran.net https://cdn.mp3quran.net; font-src 'self' data:; connect-src 'self' https://api.alquran.cloud https://mp3quran.net https://www.mp3quran.net https://countriesnow.space; media-src 'self' https: blob:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="hadith">Hadith - Salaty Time</title>
+    <link rel="stylesheet" href="../../css/app.css" />
+    <link rel="stylesheet" href="../../css/04-pages/hadith.css" />
+  </head>
+  <body class="page-loading">
+    <div class="app-container" id="app">
+      <div class="drag-area"></div>
+
+      <div class="hadith-container">
+        <header
+          class="page-header hadith-header"
+          data-page-header
+          data-controls-class="hadith-controls"
+          data-back="features"
+        >
+          <h1 class="page-header__title" id="hadithTitle" data-i18n="hadith">
+            Hadith
+          </h1>
+        </header>
+
+        <main class="hd-layout" id="hdLayout">
+          <section class="hd-main">
+            <!-- The hadiths of the open topic, the saved ones or the search results -->
+            <div class="hd-view" id="hdListView">
+              <div class="hd-head">
+                <i
+                  class="fas fa-book-open hd-title-icon"
+                  id="hdTitleIcon"
+                  aria-hidden="true"
+                ></i>
+                <h2 class="hd-title" id="hdTitle"></h2>
+                <span class="hd-count" id="hdCount" role="status"></span>
+              </div>
+              <div class="hd-list" id="hdList"></div>
+            </div>
+
+            <!-- One hadith -->
+            <div class="hd-view" id="hdReaderView" hidden>
+              <div class="hd-head">
+                <button
+                  type="button"
+                  class="hd-icon-btn"
+                  id="hdBackToList"
+                  data-tooltip="hdBack"
+                >
+                  <i class="fas fa-list" aria-hidden="true"></i>
+                </button>
+                <span class="hd-position" id="hdPosition" role="status"></span>
+                <button
+                  type="button"
+                  class="hd-icon-btn"
+                  id="hdCopy"
+                  data-tooltip="copy"
+                >
+                  <i class="fas fa-copy" aria-hidden="true"></i>
+                </button>
+                <button
+                  type="button"
+                  class="hd-icon-btn hd-save"
+                  id="hdSave"
+                  data-tooltip="hdSave"
+                >
+                  <i class="fas fa-bookmark" aria-hidden="true"></i>
+                </button>
+                <button
+                  type="button"
+                  class="hd-icon-btn hd-turn"
+                  id="hdPrev"
+                  data-tooltip="hdPrev"
+                >
+                  <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <button
+                  type="button"
+                  class="hd-icon-btn hd-turn"
+                  id="hdNext"
+                  data-tooltip="hdNext"
+                >
+                  <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <article class="hd-reader" id="hdReader"></article>
+            </div>
+          </section>
+
+          <!-- The search and the topics -->
+          <aside class="hd-panel">
+            <div class="hd-panel-head">
+              <h2 class="hd-panel-heading" data-i18n="hdTopics">Topics</h2>
+              <button
+                type="button"
+                class="hd-panel-toggle"
+                id="hdPanelToggle"
+                aria-controls="hdPanelBody"
+                aria-expanded="true"
+                data-tooltip="hdPanelHide"
+              >
+                <i class="fas fa-angles-right" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <!-- folded: a strip of icons (search, saved, then one per topic) -->
+            <div class="hd-rail" id="hdRail"></div>
+
+            <div class="hd-panel-body" id="hdPanelBody">
+              <div class="hd-search" role="search">
+                <i
+                  class="fas fa-magnifying-glass hd-search-icon"
+                  aria-hidden="true"
+                ></i>
+                <input
+                  type="search"
+                  class="hd-search-input"
+                  id="hdSearch"
+                  autocomplete="off"
+                  spellcheck="false"
+                  data-i18n-placeholder="hdSearch"
+                  data-i18n-aria-label="hdSearch"
+                  placeholder="Search the hadiths..."
+                />
+                <button
+                  type="button"
+                  class="hd-search-clear"
+                  id="hdSearchClear"
+                  data-tooltip="hdClearSearch"
+                  hidden
+                >
+                  <i class="fas fa-xmark" aria-hidden="true"></i>
+                </button>
+              </div>
+              <nav
+                class="hd-nav"
+                id="hdNav"
+                data-i18n-aria-label="hdTopics"
+              ></nav>
+            </div>
+          </aside>
+        </main>
+      </div>
+    </div>
+
+    <script src="../../js-bundled/hadith.bundle.js"></script>
+  </body>
+</html>

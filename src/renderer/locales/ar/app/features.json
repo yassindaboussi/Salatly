@@ -17,5 +17,6 @@
   "featHintRamadanDay": "اليوم {day} من رمضان",
   "featuresMissingFeature": "تفتقد ميزة؟",
   "featuresSuggestOne": "اقترحها علينا",
-  "featTrackerDesc": "تابع صلواتك الخمس"
+  "featTrackerDesc": "تابع صلواتك الخمس",
+  "featHadithDesc": "مع الشرح، حسب الموضوع"
 }

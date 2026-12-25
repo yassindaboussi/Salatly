@@ -104,6 +104,10 @@ A desktop app that brings together what a Muslim needs every day: prayer times, 
 - Ayah numbers drawn in each riwaya's own style
 - Font size control (also by pinching the touchpad), Arabic or Western numerals, and full-screen mode
 
+### 📚 Hadith
+- Hadiths with their explanation, lessons and grade, by topic, from [HadeethEnc.com](https://hadeethenc.com) (text unchanged, version shown in the app): 2,328 in English, 1,790 in French and 3,582 in Arabic, all offline
+- Search with or without Arabic diacritics, save hadiths, and come back to the last one you read
+
 ### 🎧 Audio archive
 - Quran recitation: more than 240 reciters with their photos, filters by riwaya (Hafs, Warsh, Qalun…) and complete Quran only, favourites and a playlist
 - Tadabbur: reflections for every surah, as video or sound only
