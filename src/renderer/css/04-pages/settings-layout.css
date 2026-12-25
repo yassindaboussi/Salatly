@@ -204,6 +204,9 @@
   /* ── The open category ─────────────────────────────────────────────── */
 
   .st-main {
+    /* holds the dropdowns' hidden (absolute) fields: without it they stretch the app around
+       this list, and the browser can scroll the header out of the window */
+    position: relative;
     min-width: 0;
     min-height: 0;
     overflow: hidden auto;

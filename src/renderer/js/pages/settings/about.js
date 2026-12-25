@@ -137,9 +137,15 @@ async function initAboutSection() {
   checkBtn.onclick = startFreshCheck;
 
   if (window.location.hash === "#check-updates") {
-    document
-      .getElementById("aboutSection")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    // only the settings list may scroll, never the app around it (see view.js)
+    document.getElementById("aboutSection")?.scrollIntoView(
+      // "container" (Chromium 140+) is not in TypeScript's DOM types yet
+      /** @type {ScrollIntoViewOptions} */ ({
+        behavior: "smooth",
+        block: "start",
+        container: "nearest",
+      }),
+    );
     startFreshCheck();
   }
 
