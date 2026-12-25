@@ -8,6 +8,7 @@ const { t } = require("../../core/i18n");
 const { html, setHtml } = require("../../utils/html");
 const { state, fmt } = require("./state");
 const { isBookmarked } = require("./bookmarks");
+const { hasTafsir } = require("./tafsir-dialog");
 
 /** @typedef {{ play: (ayah: number) => void, bookmark: (ayah: number) => void, copy: (ayah: number) => void, tafsir: (ayah: number) => void }} AyahActions */
 
@@ -66,7 +67,7 @@ function openAyahMenu(button, actions) {
     html`<button type="button" role="menuitem" data-do="play" aria-disabled="${String(offline)}" data-tip="${offline ? t("quranListenOffline") : ""}"><i class="fas fa-play" aria-hidden="true"></i><span>${t("quranPlayFromHere")}</span></button>
       <button type="button" role="menuitem" data-do="bookmark"><i class="${marked ? "fas" : "far"} fa-bookmark" aria-hidden="true"></i><span>${t(marked ? "quranRemoveBookmark" : "quranAddBookmark")}</span></button>
       <button type="button" role="menuitem" data-do="copy"><i class="far fa-copy" aria-hidden="true"></i><span>${t("quranCopyAyah")}</span></button>
-      ${state.riwaya === "hafs" ? html`<button type="button" role="menuitem" data-do="tafsir"><i class="fas fa-book-open" aria-hidden="true"></i><span>${t("quranTafsir")}</span></button>` : ""}`,
+      ${hasTafsir() ? html`<button type="button" role="menuitem" data-do="tafsir"><i class="fas fa-book-open" aria-hidden="true"></i><span>${t("quranTafsir")}</span></button>` : ""}`,
   );
   el.addEventListener("click", (e) => {
     const item = /** @type {Element} */ (e.target).closest("[data-do]");

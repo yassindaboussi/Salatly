@@ -1,14 +1,14 @@
 "use strict";
 
 // Builds the bundled short tafsir (Al-Mukhtasar fi Tafsir al-Quran, Tafsir Center for Quranic
-// Studies) in the app's three languages, from QuranEnc.com (free to republish with credit, text
-// unchanged: https://quranenc.com/en/home/api/).
+// Studies) in Arabic and French, from QuranEnc.com (free to republish with credit and version,
+// text unchanged: https://quranenc.com/en/home/api/). QuranEnc has no English one.
 //
 //   node scripts/build-quranenc-tafsir.js <cache folder>
 //
-// Arabic and French come as SQLite files; English only through the API, one surah at a time
-// (114 requests, once: the answers are kept in the cache folder). Writes
-// src/renderer/data/tafsir-<lang>.json ({ source, surahs: string[][] }). One passage may explain
+// They come as SQLite files (or through the API, one surah at a time; the answers are kept in the
+// cache folder). The version is on the tafsir's page: the API's list has no tafsirs. Writes
+// src/renderer/data/tafsir-<lang>.json ({ source, version, surahs: string[][] }). One passage may explain
 // several ayahs: each of them then holds the same text (the reader shows "Ayahs 3–4"). Only the
 // ayah numbers written at the start ("3 - 4 - ", "4. ") are taken out.
 const fs = require("fs");
@@ -19,7 +19,6 @@ const OUT = path.join(__dirname, "..", "src", "renderer", "data");
 const TOTAL = 6236;
 const TAFSIR = [
   ["ar", "arabic_mokhtasar"],
-  ["en", "english_mokhtasar"],
   ["fr", "french_mokhtasar"],
 ];
 const LEADING_NUMBERS = /^\s*(?:\d+\s*[-.–]\s*)+/; // "3 - 4 - " / "4. "
@@ -76,6 +75,14 @@ async function rowsOf(key, cache) {
   return rows;
 }
 
+/** @param {string} key @returns {Promise<string>} */
+async function versionOf(key) {
+  const res = await fetch(`https://quranenc.com/en/browse/${key}`);
+  const found = res.ok && (await res.text()).match(/"version":"([\d.]+)"/);
+  if (!found) throw new Error(`${key}: no version on its page`);
+  return found[1];
+}
+
 async function main() {
   const cache = process.argv[2];
   if (!cache)
@@ -100,10 +107,11 @@ async function main() {
       if (!text) throw new Error(`${key}: empty ayah ${r.sura}:${r.aya}`);
       list.push(text);
     }
-    const source = `Al-Mukhtasar fi Tafsir al-Quran (Tafsir Center for Quranic Studies), ${key}, from QuranEnc.com`;
+    const version = await versionOf(key);
+    const source = `Al-Mukhtasar fi Tafsir al-Quran (Tafsir Center for Quranic Studies), ${key}, version ${version}, from QuranEnc.com`;
     fs.writeFileSync(
       path.join(OUT, `tafsir-${lang}.json`),
-      JSON.stringify({ source, surahs }),
+      JSON.stringify({ source, version, surahs }),
     );
     console.log(`tafsir-${lang}  ${key}`);
   }

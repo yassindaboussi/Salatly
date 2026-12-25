@@ -12,7 +12,7 @@
   "quranTafsirRange": "هذا التفسير يشمل الآيات {from}–{to}",
   "quranTafsirPrev": "السابق",
   "quranTafsirNext": "التالي",
-  "quranTafsirSource": "المختصر في التفسير، المصدر:",
+  "quranTafsirSource": "المختصر في التفسير، مركز تفسير للدراسات القرآنية. الإصدار {version}، المصدر:",
   "quranTafsirError": "تعذّر فتح التفسير.",
   "translationOnlineOnly": "يتطلب اتصالاً بالإنترنت",
   "numeralsLabel": "الأرقام",

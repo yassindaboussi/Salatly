@@ -12,7 +12,7 @@
   "quranTafsirRange": "This explanation covers ayahs {from}–{to}",
   "quranTafsirPrev": "Previous",
   "quranTafsirNext": "Next",
-  "quranTafsirSource": "Al-Mukhtasar in Tafsir, source:",
+  "quranTafsirSource": "Al-Mukhtasar in Tafsir, by Tafsir Center for Quranic Studies. Version {version}, source:",
   "quranTafsirError": "The tafsir could not be opened.",
   "translationOnlineOnly": "Needs an internet connection",
   "numeralsLabel": "Numerals",
