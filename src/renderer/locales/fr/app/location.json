@@ -3,8 +3,6 @@
   "addLocation": "Ajouter un emplacement",
   "editLocation": "Modifier l'emplacement",
   "locationNameLabel": "Nom de l'emplacement",
-  "locationCountryLabel": "Pays",
-  "locationCityLabel": "Ville",
   "favoriteLabel": "Ajouter aux favoris",
   "favoriteDescription": "Afficher dans le sélecteur rapide",
   "saveLocationLabel": "Enregistrer l'emplacement",
@@ -22,9 +20,6 @@
   "cannotDeleteLastLocation": "Impossible de supprimer le dernier emplacement",
   "confirmDeleteLocation": "Êtes-vous sûr de vouloir supprimer cet emplacement ?",
   "enterLocationName": "Veuillez entrer un nom d'emplacement",
-  "selectCountryAndCity": "Veuillez sélectionner le pays et la ville",
-  "selectCountry": "Sélectionner un pays",
-  "selectCity": "Sélectionner une ville",
   "travelModeSectionTitle": "Mode Voyage",
   "travelModeLabel": "Détection automatique de l'emplacement",
   "travelModeDescription": "Détecter et changer automatiquement l'emplacement en voyage",
@@ -34,5 +29,13 @@
   "locationChangedMessage": "Vous semblez être à {detectedLocation}, mais votre emplacement actuel est défini sur {currentLocation}. Voulez-vous changer?",
   "addNewLocation": "Ajouter un nouvel emplacement",
   "switchLocationLabel": "Changer de lieu",
-  "locationNamePlaceholder": "ex. Maison, Travail, Famille"
+  "locationNamePlaceholder": "ex. Maison, Travail, Famille",
+  "selectPlace": "Veuillez choisir une ville dans la liste",
+  "placeSearchPlaceholder": "Rechercher votre ville",
+  "searchingPlaces": "Recherche…",
+  "noPlacesFound": "Aucun lieu trouvé. Vérifiez l'orthographe ou ajoutez la région ou le pays.",
+  "placeSearchFailed": "La recherche n'est pas disponible. Vérifiez votre connexion Internet.",
+  "placeHint": "Saisissez votre ville, pas votre région ni votre pays. Exemple : Springfield, MA",
+  "placeInexactHint": "Plusieurs lieux peuvent porter ce nom. Recherchez votre ville et choisissez-la dans la liste pour des horaires exacts.",
+  "placeSource": "Noms des lieux :"
 }

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://server18.mp3quran.net https://cdn.mp3quran.net; font-src 'self' data:; connect-src 'self' https://api.alquran.cloud https://mp3quran.net https://www.mp3quran.net https://countriesnow.space; media-src 'self' https: blob:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://server18.mp3quran.net https://cdn.mp3quran.net; font-src 'self' data:; connect-src 'self' https://api.alquran.cloud https://mp3quran.net https://www.mp3quran.net; media-src 'self' https: blob:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-i18n="settings">Settings - Salaty Time</title>
@@ -231,38 +231,47 @@
               </div>
 
               <div class="st-item st-location">
-                <div class="location-grid">
-                  <div class="form-field">
-                    <label
-                      class="field-label"
-                      id="countryLabel"
-                      data-i18n="country"
-                      for="countryInput"
-                      >Country</label
-                    >
-                    <select
-                      id="countryInput"
-                      class="field-input"
-                      dir="ltr"
-                    ></select>
-                  </div>
-
-                  <div class="form-field">
-                    <label
-                      class="field-label"
-                      id="cityLabel"
-                      data-i18n="city"
-                      for="cityInput"
-                      >City</label
-                    >
-                    <select
+                <div class="form-field">
+                  <label
+                    class="field-label"
+                    id="cityLabel"
+                    for="cityInput"
+                    data-i18n="city"
+                    >City</label
+                  >
+                  <div class="city-search">
+                    <i
+                      class="fas fa-search city-search-icon"
+                      aria-hidden="true"
+                    ></i>
+                    <input
+                      type="text"
                       id="cityInput"
+                      aria-describedby="cityHint cityInexactHint"
                       class="field-input"
-                      dir="ltr"
-                    ></select>
+                      role="combobox"
+                      aria-autocomplete="list"
+                      aria-expanded="false"
+                      autocomplete="off"
+                      spellcheck="false"
+                      maxlength="100"
+                      data-i18n-placeholder="placeSearchPlaceholder"
+                      placeholder="Search for your city"
+                    />
                   </div>
                 </div>
-
+                <p class="city-search-hint" id="cityHint" data-i18n="placeHint">
+                  Type your city, not your state or country. Example:
+                  Springfield, MA
+                </p>
+                <p
+                  class="city-search-hint"
+                  id="cityInexactHint"
+                  data-i18n="placeInexactHint"
+                  hidden
+                >
+                  More than one place may have this name.
+                </p>
                 <div class="location-actions-row">
                   <button
                     type="button"
@@ -291,6 +300,23 @@
                     >
                   </button>
                 </div>
+                <p class="city-search-source">
+                  <span data-i18n="placeSource">Place names:</span>
+                  <button
+                    type="button"
+                    class="city-search-link"
+                    data-place-source="https://open-meteo.com/"
+                  >
+                    Open-Meteo
+                  </button>
+                  <button
+                    type="button"
+                    class="city-search-link"
+                    data-place-source="https://www.geonames.org/"
+                  >
+                    GeoNames
+                  </button>
+                </p>
               </div>
 
               <!-- Auto-detect on launch: silently checks IP-based location and
@@ -1804,23 +1830,39 @@
             <div class="form-field">
               <label
                 class="field-label"
-                id="locationCountryLabel"
-                for="locationCountryInput"
-                data-i18n="locationCountryLabel"
-                >Country</label
-              >
-              <select id="locationCountryInput" class="field-input"></select>
-            </div>
-
-            <div class="form-field">
-              <label
-                class="field-label"
                 id="locationCityLabel"
                 for="locationCityInput"
-                data-i18n="locationCityLabel"
+                data-i18n="city"
                 >City</label
               >
-              <select id="locationCityInput" class="field-input"></select>
+              <div class="city-search">
+                <i
+                  class="fas fa-search city-search-icon"
+                  aria-hidden="true"
+                ></i>
+                <input
+                  type="text"
+                  id="locationCityInput"
+                  aria-describedby="locationCityHint"
+                  class="field-input"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="100"
+                  data-i18n-placeholder="placeSearchPlaceholder"
+                  placeholder="Search for your city"
+                />
+              </div>
+              <p
+                class="city-search-hint"
+                id="locationCityHint"
+                data-i18n="placeHint"
+              >
+                Type your city, not your state or country. Example: Springfield,
+                MA
+              </p>
             </div>
 
             <div class="toggle-field">

@@ -18,12 +18,13 @@ Salaty Time ("App", "we", "us", "our") is a lightweight Electron-based Islamic p
 
 ### ✅ Data You Explicitly Control (No Collection Without Your Action)
 
-1. **Location Information (City & Country)**
-   - You manually enter your city and country in Settings to fetch accurate prayer times
+1. **Location Information (City, State, Country & Coordinates)**
+   - You search for your city in Settings and choose it from a list, to get accurate prayer times
    - These locations are stored **only on your device**
    - They are **never sent to us** — only to the [Aladhan API](https://aladhan.com) to calculate prayer times
-   - Once per city, the app sends the city name to [Open-Meteo](https://open-meteo.com) to find its coordinates, so prayer times can still be calculated on your device when Aladhan can't be reached
-   - **Auto Detect Location** (only when you press it) asks [freeipapi.com](https://freeipapi.com) to guess your city from your IP address
+   - What you type in the city search is sent to [Open-Meteo](https://open-meteo.com), which answers with the matching places and their coordinates (the town's, not your exact position)
+   - For a city saved with an older version, the app sends its name to Open-Meteo to add its coordinates
+   - **Auto Detect Location** (only when you press it) asks [freeipapi.com](https://freeipapi.com) to guess your city and its coordinates from your IP address. **Travel Mode** (if you turn it on) does the same when the app starts
    - All of these requests use encrypted HTTPS connections
    - You can delete this at any time via Settings
 
@@ -84,15 +85,15 @@ The App communicates with external services **only when you interact with them:*
 1. **[Aladhan API](https://aladhan.com/api)**
    - Prayer time calculations
    - Triggered when: you change city/country or the app auto-refreshes at midnight
-   - Data sent: your city and country name
+   - Data sent: the coordinates of your city (or its name and country, if it was saved without them)
    - Data received: prayer times, Islamic month info
    - Aladhan's privacy: see [aladhan.com/privacy](https://aladhan.com)
 
 2. **[Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api)**
-   - The coordinates of your city (location data from [GeoNames](https://www.geonames.org), CC BY 4.0)
-   - Triggered when: once per city, after Aladhan first answers for it
-   - Data sent: your city name
-   - Data received: the city's coordinates, kept only on your device
+   - The city search and the coordinates of your city (location data from [GeoNames](https://www.geonames.org), CC BY 4.0)
+   - Triggered when: you type in the city search, or a saved city has no coordinates yet
+   - Data sent: the text you type, or the saved city's name
+   - Data received: matching places with their coordinates; the one you choose is kept only on your device
    - Open-Meteo's terms: see [open-meteo.com/en/terms](https://open-meteo.com/en/terms)
 
 3. **[Google Analytics 4](https://policies.google.com/privacy)**

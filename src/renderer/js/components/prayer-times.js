@@ -20,6 +20,7 @@ const {
   checkUpcomingEvent,
 } = require("../core/dates");
 const { state, prayerIcons } = require("../core/store");
+const { shortLabelOf } = require("./city-search");
 const { updateRamadanCountdown } = require("./ramadan-countdown");
 const { playShortTone } = require("./adhan-player");
 const screenSizeManager = require("../core/screen-size");
@@ -100,7 +101,7 @@ function prayerDisplayName(key) {
 }
 
 function _renderPrayerUI() {
-  _setText("location", `${state.settings.city}, ${state.settings.country}`);
+  _setText("location", shortLabelOf(state.settings));
   _setText("gregorianDate", getGregorianDate(prayerData));
   _setText("hijriDate", getHijriDate(prayerData));
 

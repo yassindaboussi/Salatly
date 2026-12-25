@@ -22,6 +22,8 @@ const EXTERNAL_HOSTS = new Set([
   "hadeethenc.com", // source of the bundled hadiths
   "quranenc.com", // source of the bundled Quran translations
   "www.youtube.com",
+  "open-meteo.com", // the city search
+  "www.geonames.org", // its place names
   "commons.wikimedia.org", // sources of the adhan recordings
 ]);
 

@@ -9,6 +9,8 @@ const path = require("path");
 const { ROOT_DIR } = require("../config/paths");
 const log = require("./logger").logger("Settings");
 const { DEFAULT_EXTRA_TIMES } = require("../../shared/prayerUtils");
+const { placeOf } = require("../../shared/location");
+const { countryName, regionOf, shownRegion } = require("../../shared/regions");
 
 /**
  * @typedef {object} SavedLocation
@@ -16,6 +18,10 @@ const { DEFAULT_EXTRA_TIMES } = require("../../shared/prayerUtils");
  * @property {string} name
  * @property {string} city
  * @property {string} country
+ * @property {string} [region] state or province
+ * @property {string} [countryCode] ISO 3166
+ * @property {string} [timeZone] IANA name
+ * @property {import("../../shared/location").Coords} [coords] missing: saved by name only
  * @property {boolean} isActive
  * @property {boolean} isFavorite
  * @property {string} createdAt ISO date
@@ -29,6 +35,16 @@ const { DEFAULT_EXTRA_TIMES } = require("../../shared/prayerUtils");
  *   openAtLogin: boolean, travelMode: boolean, analyticsEnabled: boolean,
  *   hijriAdjustment: number, weekStart: string, timeFormat: string, [key: string]: any }} Settings
  */
+
+// The place before the user picks one. With its coordinates, the first times can be
+// calculated without internet.
+const DEFAULT_PLACE = {
+  city: "Tunis",
+  country: "Tunisia",
+  countryCode: "TN",
+  timeZone: "Africa/Tunis",
+  coords: { lat: 36.819, lng: 10.1658 },
+};
 
 /** @type {Settings} */
 let settingsData = {
@@ -73,13 +89,10 @@ function generateLocationId() {
   return `loc_${Date.now()}_${Math.random().toString(36).substring(2, 11)}`;
 }
 
-// city/country always mirror the active saved location.
+// The place (city, country, coordinates...) always mirrors the active saved location.
 function syncActiveLocation() {
   const active = settingsData.locations?.find((l) => l.isActive);
-  if (active) {
-    settingsData.city = active.city;
-    settingsData.country = active.country;
-  }
+  if (active) Object.assign(settingsData, placeOf(active));
 }
 
 // ── Saving ───────────────────────────────────────────────────────────────────
@@ -135,6 +148,7 @@ function load() {
     }
 
     migrateToMultiLocation();
+    migrateCountryNames();
     migrateFastingReminders();
     migrateGoldTheme();
   } catch (err) {
@@ -149,29 +163,43 @@ function migrateGoldTheme() {
   save();
 }
 
+// Locations saved from the old lists or the detection get the country the app shows now.
+function migrateCountryNames() {
+  const old = settingsData.locations.filter((l) => {
+    const code = regionOf(l.country);
+    return code && shownRegion(code) !== code;
+  });
+  if (!old.length) return;
+  for (const loc of old) {
+    loc.countryCode = shownRegion(String(regionOf(loc.country)));
+    loc.country = countryName(loc.countryCode, "en") ?? loc.country;
+    delete loc.region;
+  }
+  syncActiveLocation();
+  save();
+}
+
 // Settings from before saved locations existed: turn city/country into a "Home" location.
 function migrateToMultiLocation() {
   if (!settingsData.locations || settingsData.locations.length === 0) {
-    const src =
-      settingsData.city && settingsData.country
-        ? {
-            name: "Home",
-            city: settingsData.city,
-            country: settingsData.country,
-          }
-        : { name: "Home", city: "Tunis", country: "Tunisia" };
+    const { city, country } = settingsData;
+    const isDefault =
+      !city ||
+      !country ||
+      (city === DEFAULT_PLACE.city && country === DEFAULT_PLACE.country);
+    const place = isDefault ? DEFAULT_PLACE : { city, country };
 
     settingsData.locations = [
       {
         id: generateLocationId(),
-        ...src,
+        name: "Home",
+        ...place,
         isActive: true,
         isFavorite: true,
         createdAt: new Date().toISOString(),
       },
     ];
-    settingsData.city = src.city;
-    settingsData.country = src.country;
+    syncActiveLocation();
     save();
   }
   syncActiveLocation();
@@ -230,8 +258,7 @@ function update(changes) {
   if (settingsData.openAtLogin !== before.openAtLogin) syncOpenAtLogin();
   return {
     location:
-      settingsData.city !== before.city ||
-      settingsData.country !== before.country,
+      JSON.stringify(placeOf(settingsData)) !== JSON.stringify(placeOf(before)),
     hijriAdjustment:
       (settingsData.hijriAdjustment ?? 0) !== (before.hijriAdjustment ?? 0),
     calculation:
@@ -288,8 +315,7 @@ function addLocation(data) {
   const loc = {
     id: generateLocationId(),
     name: data.name || "New Location",
-    city: data.city,
-    country: data.country,
+    ...placeOf(data),
     isActive: false,
     isFavorite: data.isFavorite || false,
     createdAt: new Date().toISOString(),
@@ -303,7 +329,12 @@ function addLocation(data) {
 function updateLocation(locationId, updates) {
   const idx = settingsData.locations?.findIndex((l) => l.id === locationId);
   if (idx == null || idx === -1) return null;
-  settingsData.locations[idx] = { ...settingsData.locations[idx], ...updates };
+  settingsData.locations[idx] = {
+    ...settingsData.locations[idx],
+    // another city never keeps the old one's coordinates
+    ...(updates.city ? placeOf(updates) : {}),
+    ...updates,
+  };
   syncActiveLocation(); // the active one may have moved to another city
   save();
   return settingsData.locations[idx];

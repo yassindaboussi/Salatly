@@ -39,7 +39,6 @@ const POLICY = {
     "https://api.alquran.cloud",
     "https://mp3quran.net",
     "https://www.mp3quran.net", // mp3quran.net/api redirects here
-    "https://countriesnow.space",
   ],
   // Quran recitations and radio streams come from many hosts, but always over HTTPS
   "media-src": ["'self'", "https:", "blob:"],

@@ -190,6 +190,21 @@
     font-weight: 500;
   }
 
+  /* In the middle of the title bar, on the row of its buttons. While the mini player is there,
+     or when the window is too narrow, it stays under the dates. Its box is only as wide as the
+     text: it drags the window, and over the buttons it would take their clicks. */
+  @media (width > 520px) {
+    .header:not(:has(.mini-player.visible)) .ramadan-countdown {
+      position: absolute;
+      inset-block-start: 16px; /* like .window-controls */
+      left: 50%;
+      height: 32px;
+      margin: 0;
+      white-space: nowrap;
+      transform: translateX(-50%);
+    }
+  }
+
   .date-info {
     font-size: 13px;
     color: var(--white-a85);

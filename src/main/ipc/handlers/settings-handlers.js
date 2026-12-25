@@ -5,6 +5,13 @@ const secureIpc = require("../secure-ipc");
 const check = require("../validate");
 const store = require("../../services/settings-store");
 const { detectLocation } = require("../../services/location-detect");
+const { findPlaces } = require("../../services/place-search");
+const { upgradeLocations } = require("../../services/location-upgrade");
+const { placeOf } = require("../../../shared/location");
+
+const log = require("../../services/logger").logger("Locations");
+
+const UPGRADE_DELAY_MS = 5_000; // after the start-up work
 
 let registered = false;
 
@@ -55,10 +62,10 @@ function registerSettingsHandlers({
   // prayer times are loaded again.
   /** @template T @param {() => T} change @returns {T} */
   const changeLocations = (change) => {
-    const { city, country } = store.get();
+    const place = () => JSON.stringify(placeOf(store.get()));
+    const before = place();
     const result = change();
-    const now = store.get();
-    if (now.city !== city || now.country !== country) onLocationChange?.();
+    if (place() !== before) onLocationChange?.();
     return result;
   };
 
@@ -86,6 +93,16 @@ function registerSettingsHandlers({
   });
 
   secureIpc.handle("detect-location", () => detectLocation());
+  secureIpc.handle("search-places", (_e, query, language) => {
+    const text = check.placeQuery(query);
+    return text ? findPlaces(text, check.language(language) ?? "en") : null;
+  });
+  // locations saved by name get their coordinates in the background (once)
+  setTimeout(() => {
+    upgradeLocations((id, place) =>
+      changeLocations(() => store.updateLocation(id, place)),
+    ).catch((err) => log.info("adding coordinates failed:", err.message));
+  }, UPGRADE_DELAY_MS);
   secureIpc.handle("toggle-travel-mode", (_e, enabled) =>
     store.setTravelMode(enabled === true),
   );

@@ -7,24 +7,29 @@
 //     once, online, with Open-Meteo's geocoding (GeoNames data, free, no key)
 //   - the last Aladhan `meta` of each location + method + Asr choice (angles, high-latitude
 //     rule, offsets, time zone)
-// Without both, nothing is calculated: the pages show "no connection" as before.
+// A location saved with its coordinates and time zone (city search) needs neither: its first
+// times can be calculated with prayer-methods.js. Without any of this, nothing is calculated:
+// the pages show "no connection".
 const { app } = require("electron");
 const fs = require("fs");
 const path = require("path");
-const { fetchJson } = require("./http");
+const { searchPlaces } = require("./geocoding");
+const { defaultMeta } = require("./prayer-methods");
 const { cityWithoutDistrict, locationQuery } = require("../../shared/aladhan");
-const { calculateMonth, isCoords, isUsableMeta } = require("./prayer-calc");
+const { isCoords } = require("../../shared/location");
+const { regionOf } = require("../../shared/regions");
+const { calculateMonth, isUsableMeta } = require("./prayer-calc");
 const log = require("./logger").logger("OfflinePrayerTimes");
 
 /**
- * @typedef {{ city?: string, country?: string }} LocationSettings
- * @typedef {{ lat: number, lng: number }} Coords
+ * @typedef {import("../../shared/location").Coords} Coords
+ * @typedef {{ city?: string, country?: string, coords?: Coords, timeZone?: string,
+ *   prayerMethod?: string | number, asrSchool?: string }} LocationSettings
  * @typedef {{ version: number, places: Record<string, Coords>, profiles: Record<string, any> }} Store
  */
 
 const VERSION = 1;
 const MAX_PROFILES = 20;
-const GEOCODING_API = "https://geocoding-api.open-meteo.com/v1/search";
 
 /** @type {Store | null} */
 let store = null;
@@ -66,34 +71,31 @@ const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) =>
   String(a ?? "").toLowerCase() === String(b ?? "").toLowerCase();
 
 /**
- * The town that matches: a populated place (not the country itself), in Aladhan's time zone,
- * named in the right country; the biggest when several match.
- * @param {any[]} results Open-Meteo's answer
+ * The town that matches: in the right country and Aladhan's time zone; the biggest when
+ * several match.
+ * @param {import("./geocoding").FoundPlace[]} places
  * @param {string} country @param {string | undefined} timeZone unknown: the country decides
  * @returns {Coords | null}
  */
-function pickPlace(results, country, timeZone) {
-  const places = results
-    .filter((r) => String(r?.feature_code ?? "").startsWith("PPL"))
-    .sort((a, b) => (b.population ?? 0) - (a.population ?? 0));
+function pickPlace(places, country, timeZone) {
+  const code = regionOf(country);
+  const biggest = [...places].sort((a, b) => b.population - a.population);
+  const inCountry = biggest.filter((p) =>
+    code ? p.countryCode === code : same(p.country, country),
+  );
   const best =
-    places.find((r) => same(r.country, country) && r.timezone === timeZone) ??
-    places.find((r) => same(r.country, country)) ??
-    places.find((r) => timeZone && r.timezone === timeZone);
-  const coords = best ? { lat: best.latitude, lng: best.longitude } : null;
-  return isCoords(coords) ? coords : null;
+    inCountry.find((p) => p.timeZone === timeZone) ??
+    inCountry[0] ??
+    biggest.find((p) => timeZone && p.timeZone === timeZone);
+  return best?.coords ?? null;
 }
 
 /**
  * @param {string} city @param {string} country @param {string | undefined} timeZone
  * @returns {Promise<Coords | null>}
  */
-async function geocode(city, country, timeZone) {
-  const url = `${GEOCODING_API}?name=${encodeURIComponent(city)}&count=10&language=en&format=json`;
-  const json = await fetchJson(url);
-  const results = Array.isArray(json?.results) ? json.results : [];
-  return pickPlace(results, country, timeZone);
-}
+const geocode = async (city, country, timeZone) =>
+  pickPlace(await searchPlaces(city), country, timeZone);
 
 /**
  * Looks the location's coordinates up once (online). Callers meanwhile share the same try.
@@ -138,6 +140,7 @@ async function findPlace(settings, timeZone) {
  * @returns {Promise<Coords | null>}
  */
 async function coordsOf(settings, online) {
+  if (isCoords(settings.coords)) return settings.coords;
   if (online) await lookUp(settings);
   return load().places[placeKey(settings)] ?? null;
 }
@@ -161,23 +164,24 @@ function remember(settings, days) {
       delete data.profiles[old];
     save();
   }
-  lookUp(settings, meta.timezone).catch(() => {});
+  if (!isCoords(settings.coords))
+    lookUp(settings, meta.timezone).catch(() => {});
 }
 
 /**
- * The month calculated on this computer, or null when the location's coordinates or
- * Aladhan's settings for it were never saved.
+ * The month calculated on this computer, or null when the location's coordinates or the
+ * settings to use there are not known.
  * @param {LocationSettings} settings
  * @param {number} year @param {number} month 1-12
  */
 function calculate(settings, year, month) {
   const data = load();
-  const meta = data.profiles[locationQuery(settings)];
-  const coords = data.places[placeKey(settings)];
+  const meta = data.profiles[locationQuery(settings)] ?? defaultMeta(settings);
+  const coords = settings.coords ?? data.places[placeKey(settings)];
   if (!meta || !coords) return null;
   const days = calculateMonth(meta, coords, year, month);
   if (days) log.info(`calculated ${year}-${month} offline`);
   return days;
 }
 
-module.exports = { remember, calculate, coordsOf, pickPlace };
+module.exports = { remember, calculate, coordsOf };
