@@ -7,7 +7,8 @@
 const { getLocaleTag } = require("../../core/i18n");
 
 /**
- * @typedef {{ id: number, title: string, text: string, ar?: string, explanation: string,
+ * explanation: missing while the site has not translated it
+ * @typedef {{ id: number, title: string, text: string, ar?: string, explanation?: string,
  *   lessons: string[], words?: [string, string][], grade: string, attribution: string }} Hadith
  * @typedef {{ id: number, title: string, items: number[] }} SubTopic  items: places in hadiths
  * @typedef {SubTopic & { subs: SubTopic[] }} Topic

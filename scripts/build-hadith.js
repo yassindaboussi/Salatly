@@ -76,12 +76,18 @@ async function build(lang, cache) {
   const position = new Map(rows.map((r, i) => [r.id, i]));
   const hadiths = rows.map((r) => {
     const text = (/** @type {string} */ key) => String(r[key] ?? "").trim();
+    const explanation = text("explanation");
+    // some translations hold only an Arabic note, "to be translated": left out until they are
+    const untranslated =
+      lang !== "ar" && !/\p{Script=Latin}/u.test(explanation);
+    if (untranslated)
+      console.log(`${lang} ${r.id}: explanation not translated`);
     const hadith = {
       id: Number(r.id),
       title: text("title"),
       text: text("hadeeth"),
       ...(lang === "ar" ? {} : { ar: text("hadeeth_ar") }),
-      explanation: text("explanation"),
+      ...(untranslated ? {} : { explanation }),
       lessons: listOf(r.hints),
       ...(lang === "ar"
         ? {

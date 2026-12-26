@@ -15,9 +15,9 @@
     <meta property="og:image" content="https://yassindaboussi.github.io/Salaty/screenshots/en/index.webp">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=2">
-    <script src="translations.js?v=2" defer></script>
-    <script src="script.js?v=2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=3">
+    <script src="translations.js?v=3" defer></script>
+    <script src="script.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
@@ -65,7 +65,7 @@
                 <p class="cta-note" id="cta-note" data-i18n="cta.note">Windows 10/11 · macOS 13+ · Linux</p>
             </div>
             <div class="hero-shot">
-                <img data-shot="index" src="screenshots/en/index.webp" alt="Salaty Time home page with today's prayer times" width="1332" height="907" fetchpriority="high">
+                <img data-shot="index" src="screenshots/en/index.webp" alt="Salaty Time home page with today's prayer times" width="1332" height="926" fetchpriority="high">
             </div>
         </div>
         <ul class="container chips" aria-label="Highlights">
@@ -88,12 +88,17 @@
                 <article class="card card-wide">
                     <div class="card-icon" aria-hidden="true">🕌</div>
                     <h3 data-i18n="f.times.t">Prayer times and adhan</h3>
-                    <p data-i18n="f.times.d">Times for your location with 23 calculation methods and the Hanafi Asr. Full adhan, a short tone or a notification for each prayer, four adhan voices or your own file, and voice reminders before and after.</p>
+                    <p data-i18n="f.times.d">Times for your exact city with 23 calculation methods and the Hanafi Asr. Full adhan, a short tone or a notification for each prayer, four adhan voices or your own file, and voice reminders before and after.</p>
                 </article>
                 <article class="card">
                     <div class="card-icon" aria-hidden="true">📖</div>
                     <h3 data-i18n="f.quran.t">The Holy Quran</h3>
                     <p data-i18n="f.quran.d">Hafs, Qalun and Warsh, 17 translations, short tafsir, bookmarks and search. Listen while you read.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon" aria-hidden="true">📚</div>
+                    <h3 data-i18n="f.hadith.t">Hadith</h3>
+                    <p data-i18n="f.hadith.d">Hadiths by topic with their explanation and grade, in Arabic, English and French.</p>
                 </article>
                 <article class="card">
                     <div class="card-icon" aria-hidden="true">🎧</div>
@@ -115,7 +120,7 @@
                     <h3 data-i18n="f.tracker.t">Prayer tracker</h3>
                     <p data-i18n="f.tracker.d">Mark each prayer on time or late and see your last 30 days. Kept only on your computer.</p>
                 </article>
-                <article class="card card-wide">
+                <article class="card">
                     <div class="card-icon" aria-hidden="true">🗓️</div>
                     <h3 data-i18n="f.more.t">And more</h3>
                     <p data-i18n="f.more.d">Hijri calendar, the 99 Names of Allah, Muslim radio, live streams from Makkah and Madinah, a desktop widget, a monthly timetable as PDF and 11 colour themes.</p>
@@ -134,6 +139,7 @@
             <div class="tabs" role="tablist" aria-labelledby="tour-title">
                 <button role="tab" type="button" id="tab-index" aria-controls="tour-panel" aria-selected="true" data-tab="index" data-i18n="tab.index">Prayer times</button>
                 <button role="tab" type="button" id="tab-quran" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-tab="quran" data-i18n="tab.quran">Quran</button>
+                <button role="tab" type="button" id="tab-hadith" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-tab="hadith" data-i18n="tab.hadith">Hadith</button>
                 <button role="tab" type="button" id="tab-albums" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-tab="albums" data-i18n="tab.albums">Audio</button>
                 <button role="tab" type="button" id="tab-athkar" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-tab="athkar" data-i18n="tab.athkar">Athkar</button>
                 <button role="tab" type="button" id="tab-ramadan" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-tab="ramadan" data-i18n="tab.ramadan">Ramadan</button>
@@ -141,7 +147,7 @@
                 <button role="tab" type="button" id="tab-livestreams" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-tab="livestreams" data-i18n="tab.live">Live</button>
             </div>
             <div class="tour-panel" id="tour-panel" role="tabpanel" aria-labelledby="tab-index">
-                <img id="tour-img" src="screenshots/en/index.webp" alt="" width="1332" height="907" loading="lazy">
+                <img id="tour-img" src="screenshots/en/index.webp" alt="" width="1332" height="926" loading="lazy">
                 <p class="tour-caption" id="tour-caption" data-i18n="cap.index">Today's prayers, the time left, and when the current prayer ends.</p>
             </div>
         </div>
@@ -164,7 +170,7 @@
                 </div>
                 <div>
                     <h3 data-i18n="trust.sources.t">Checked sources</h3>
-                    <p data-i18n="trust.sources.d">Hadith references link to sunnah.com, Qalun and Warsh come from the King Fahd Complex, translations from QuranEnc.com.</p>
+                    <p data-i18n="trust.sources.d">The hadiths come from HadeethEnc.com, athkar references link to sunnah.com, Qalun and Warsh come from the King Fahd Complex, translations from QuranEnc.com.</p>
                 </div>
                 <div>
                     <h3 data-i18n="trust.open.t">Free and open source</h3>
